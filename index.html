@@ -65,13 +65,13 @@ section h2 { font-size: clamp(30px, 4vw, 40px); margin-bottom: 10px; }
 .open { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 28px; }
 .open div { border-left: 4px solid var(--wood); padding: 2px 0 2px 16px; }
 .open h3 { font-size: 21px; margin-bottom: 4px; } .open p { margin: 0; color: var(--muted); }
-.make { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background: var(--ink); color: #fff; border-radius: 20px; padding: 32px; }
-.make h2 { color: #fff; } .make p { color: #D5DAE5; margin: 8px 0 0; max-width: 40em; } .make a { color: #FFD08A; }
-.make .btn { border-color: #fff; color: #fff; }
+.design { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background: var(--ink); color: #fff; border-radius: 20px; padding: 32px; }
+.design h2 { color: #fff; } .design p { color: #D5DAE5; margin: 8px 0 0; max-width: 40em; } .design a { color: #FFD08A; }
+.design .btn { border-color: #fff; color: #fff; }
 footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
 @media (max-width: 820px) {
   .hero { grid-template-columns: 1fr; padding-top: 16px; } .hero-art { max-width: 260px; order: -1; }
-  .steps, .crates, .open { grid-template-columns: 1fr; } .make { grid-template-columns: 1fr; }
+  .steps, .crates, .open { grid-template-columns: 1fr; } .design { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
 </style>
@@ -171,10 +171,10 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
 
 <section>
   <div class="wrap">
-    <div class="make">
+    <div class="design">
       <div>
-        <h2>Make your own crate</h2>
-        <p>Open Crates is a home for any open build crate. A crate is one GitHub project holding its parts lists, guides and books in a shared format; <a href="https://github.com/opencrates/skywave">Skywave's</a> is the first. A starter template is coming. Building one already? Say hello on GitHub.</p>
+        <h2>Design your own crate</h2>
+        <p>Open Crates is a home for any open build crate, designed by anyone. A crate design is one GitHub project holding its parts lists, guides and books in a shared format; <a href="https://github.com/opencrates/skywave">Skywave's</a> is the first. A starter template is coming. Designing one already? Say hello on GitHub.</p>
       </div>
       <a class="btn" href="https://github.com/opencrates">Open Crates on GitHub</a>
     </div>
@@ -183,7 +183,7 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
 </main>
 
 <footer>
-  <div class="wrap"><p>Open Crates is a family project, not a company. Site text CC BY-SA 4.0; each crate lists its own licenses. Made with kids, for kids, and for the grown-ups who pack the boxes.</p></div>
+  <div class="wrap"><p>Open Crates is a family project, not a company. Site text CC BY-SA 4.0; each crate lists its own licenses. Built with kids, for kids, and for the grown-ups who make the crates.</p></div>
 </footer>
 </body>
 </html>

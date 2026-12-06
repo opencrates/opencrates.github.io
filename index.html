@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Crates: open-source build crates for kids</title>
+<meta name="description" content="A year of monthly boxes that add up to one real thing your kid keeps using. You pack each box from a free shopping list; your kid opens it and builds what's inside. The plans, software and books are all open.">
+<link rel="canonical" href="https://opencrates.org/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Open Crates: open-source build crates for kids">
+<meta property="og:description" content="One build that grows every month. You make the crate; your kid builds what's in it.">
+<meta property="og:url" content="https://opencrates.org/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root {
+  --bg: #F4F1EA; --surface: #FFFFFF; --ink: #1B2233; --muted: #525C70; --line: #DDD6C8; --soft: #ECE6DA;
+  --wood: #B5651D; --wood-ink: #8A4A12;          /* crate brown; the darker one passes 4.5:1 for small text */
+  --skywave: #B83E0C; --patch: #1F6F8B; --layerup: #6B4FA0;
+  --display: "Chakra Petch", "Arial Narrow", system-ui, sans-serif;
+  --body: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 var(--body); }
+a { color: var(--wood-ink); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 2; }
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; flex-wrap: wrap; }
+.mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 700 24px/1 var(--display); letter-spacing: .01em; }
+.mark svg { width: 34px; height: 34px; }
+nav ul { display: flex; gap: 6px 20px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+nav a { color: var(--ink); text-decoration: none; font-weight: 700; } nav a:hover { color: var(--wood-ink); text-decoration: underline; }
+.eyebrow { font: 700 13px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--wood-ink); margin: 0 0 12px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; }
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding: 40px 0 56px; }
+.hero h1 { font-size: clamp(40px, 6vw, 64px); }
+.lede { font-size: 20px; color: var(--muted); margin: 18px 0 26px; max-width: 34em; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 12px 20px; border-radius: 999px; font-weight: 800; text-decoration: none; border: 2px solid var(--ink); }
+.btn.primary { background: var(--ink); color: #fff; } .btn.ghost { color: var(--ink); }
+.btn:hover { transform: translateY(-1px); }
+.hero-art { width: 100%; max-width: 380px; justify-self: center; }
+section { padding: 56px 0; } section.alt { background: var(--surface); border-block: 1px solid var(--line); }
+section h2 { font-size: clamp(30px, 4vw, 40px); margin-bottom: 10px; }
+.sub { color: var(--muted); margin: 0 0 28px; max-width: 40em; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; list-style: none; padding: 0; margin: 0; counter-reset: s; }
+.steps li { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 22px; counter-increment: s; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--wood); color: #fff; font: 700 18px/1 var(--display); margin-bottom: 12px; }
+.steps h3 { font-size: 22px; margin-bottom: 6px; } .steps p { margin: 0; color: var(--muted); }
+.crates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.crate { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 20px; border-top: 8px solid var(--c); display: flex; flex-direction: column; }
+.crate .kind { font: 700 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+.crate h3 { font-size: 28px; margin: 8px 0 8px; } .crate p { margin: 0 0 14px; color: var(--muted); }
+.crate .status { margin-top: auto; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #2E8B57; flex: none; } .dot.later { background: #A39A88; }
+.crate a.go { font-weight: 800; color: var(--c); margin-top: 12px; display: inline-block; }
+.crate a.go::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+.crate a.go:focus-visible { outline: none; } .crate:has(a.go:focus-visible) { outline: 3px solid var(--c); outline-offset: 3px; }
+.open { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 28px; }
+.open div { border-left: 4px solid var(--wood); padding: 2px 0 2px 16px; }
+.open h3 { font-size: 21px; margin-bottom: 4px; } .open p { margin: 0; color: var(--muted); }
+.make { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background: var(--ink); color: #fff; border-radius: 20px; padding: 32px; }
+.make h2 { color: #fff; } .make p { color: #D5DAE5; margin: 8px 0 0; max-width: 40em; } .make a { color: #FFD08A; }
+.make .btn { border-color: #fff; color: #fff; }
+footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; padding-top: 16px; } .hero-art { max-width: 260px; order: -1; }
+  .steps, .crates, .open { grid-template-columns: 1fr; } .make { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="/" aria-label="Open Crates home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26h48v30H8z" fill="#B5651D"/><path d="M8 26h48v6H8zM8 42h48v4H8z" fill="#8A4A12"/><path d="M8 26 2 12l26-4 4 18z" fill="#D2883F"/><path d="M56 26l6-14-26-4-4 18z" fill="#C67730"/><circle cx="32" cy="14" r="5" fill="#FFC23C"/></svg>
+      Open Crates
+    </a>
+    <nav aria-label="Main"><ul><li><a href="#how">How it works</a></li><li><a href="#crates">The crates</a></li><li><a href="#open">What open means</a></li><li><a href="https://github.com/opencrates">GitHub</a></li></ul></nav>
+  </header>
+</div>
+
+<main id="main">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Open-source build crates for kids</p>
+      <h1>One build that grows every month.</h1>
+      <p class="lede">An Open Crate is a year of monthly boxes that add up to one real thing your kid keeps using: a radio station, a robot, a 3D printing workshop. You pack each box from a free shopping list. Your kid opens it and builds what's inside.</p>
+      <div class="ctas"><a class="btn primary" href="/skywave/">See Skywave, the first crate</a><a class="btn ghost" href="#how">How it works</a></div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 320 260" role="img" aria-label="An open wooden crate with a radio antenna, a robot arm and a printed cube rising out of it">
+      <ellipse cx="160" cy="238" rx="130" ry="14" fill="#E3DCCD"/>
+      <path d="M40 120h240v110H40z" fill="#B5651D"/>
+      <path d="M40 120h240v14H40zM40 172h240v10H40zM40 216h240v14H40z" fill="#8A4A12"/>
+      <path d="M58 134v82M262 134v82" stroke="#8A4A12" stroke-width="8"/>
+      <path d="M40 120 18 66l120-14 8 68z" fill="#D2883F"/><path d="M280 120l22-54-120-14-8 68z" fill="#C67730"/>
+      <path d="M96 120V40" stroke="#1B2233" stroke-width="6" stroke-linecap="round"/><circle cx="96" cy="34" r="9" fill="#B83E0C"/>
+      <path d="M84 22a17 17 0 0 1 24 0M76 13a28 28 0 0 1 40 0" fill="none" stroke="#B83E0C" stroke-width="4" stroke-linecap="round"/>
+      <rect x="140" y="70" width="44" height="50" rx="8" fill="#1F6F8B"/><circle cx="153" cy="90" r="5" fill="#fff"/><circle cx="171" cy="90" r="5" fill="#fff"/><path d="M162 70V56" stroke="#1F6F8B" stroke-width="5"/><circle cx="162" cy="52" r="5" fill="#FFC23C"/>
+      <path d="M212 120l12-36h36l12 36z" fill="#6B4FA0"/><path d="M220 96h44M216 108h52" stroke="#4E3880" stroke-width="3"/>
+    </svg>
+  </div>
+</div>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <h2>How an Open Crate works</h2>
+    <p class="sub">Like a subscription box, except nobody sells it. A grown-up runs the crate; the kid does the building.</p>
+    <ol class="steps">
+      <li><h3>You make the crate</h3><p>Each box's parts list is one order per store, with how early to order. Print the mission book, pack the box, pick the day.</p></li>
+      <li><h3>Your kid builds what's in it</h3><p>Most boxes take about an hour, with a picture for every step. Each one adds a new power to the same build.</p></li>
+      <li><h3>It grows instead of piling up</h3><p>Twelve boxes, one thing that stays in use, not twelve kits in a basket. Go faster, go slower, or skip a month.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="crates">
+  <div class="wrap">
+    <h2>The crates</h2>
+    <p class="sub">Each crate is its own project with its own name. Start with the one your kid can't stop asking about.</p>
+    <div class="crates">
+      <article class="crate" style="--c: var(--skywave)">
+        <span class="kind">Radio</span>
+        <h3>Skywave</h3>
+        <p>A home radio station built one box at a time: track planes overhead, catch weather balloons and satellites, and work toward a real ham radio license.</p>
+        <span class="status"><span class="dot"></span>Box 1 ready; boxes 2–12 being written</span>
+        <a class="go" href="/skywave/">Open Skywave</a>
+      </article>
+      <article class="crate" style="--c: var(--patch)">
+        <span class="kind">Robots</span>
+        <h3>Patch</h3>
+        <p>One robot that gets a new part and a new skill every month, so it keeps getting smarter instead of getting shelved.</p>
+        <span class="status"><span class="dot later"></span>In design</span>
+      </article>
+      <article class="crate" style="--c: var(--layerup)">
+        <span class="kind">3D printing</span>
+        <h3>LayerUp</h3>
+        <p>A 3D printing workshop that grows layer by layer, one box at a time.</p>
+        <span class="status"><span class="dot later"></span>In design</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="open">
+  <div class="wrap">
+    <h2>What open means here</h2>
+    <p class="sub">Open is the fun part of a crate, and the promise of this one.</p>
+    <div class="open">
+      <div><h3>Free plans, for everyone</h3><p>Every parts list, guide and mission book is free to use, change and share (CC BY-SA). The software is MIT-licensed.</p></div>
+      <div><h3>Nothing for sale here</h3><p>Buy parts wherever you like. The lists say where, how much, and how early to order, and you decide where to save.</p></div>
+      <div><h3>Your family's data stays home</h3><p>The builds run on your own devices. Nothing leaves the house unless a grown-up turns it on.</p></div>
+      <div><h3>Fix it, change it, share it back</h3><p>Found a cheaper part or a step that tripped you up? Tell us on GitHub, or send the fix.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="make">
+      <div>
+        <h2>Make your own crate</h2>
+        <p>Open Crates is a home for any open build crate. A crate is one GitHub project holding its parts lists, guides and books in a shared format; <a href="https://github.com/opencrates/skywave">Skywave's</a> is the first. A starter template is coming. Building one already? Say hello on GitHub.</p>
+      </div>
+      <a class="btn" href="https://github.com/opencrates">Open Crates on GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><p>Open Crates is a family project, not a company. Site text CC BY-SA 4.0; each crate lists its own licenses. Made with kids, for kids, and for the grown-ups who pack the boxes.</p></div>
+</footer>
+</body>
+</html>

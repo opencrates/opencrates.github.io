@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>.oc-theme{display:inline-flex;gap:2px;padding:2px;border:1px solid rgba(128,128,128,.5);border-radius:999px;vertical-align:middle;flex:none}.oc-theme button{appearance:none;background:none;border:0;margin:0;padding:0;font:inherit;color:inherit;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:999px;opacity:.7}.oc-theme button:hover{opacity:1}.oc-theme button[aria-pressed=true]{opacity:1;box-shadow:inset 0 0 0 2px currentColor}.oc-theme button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oc-theme svg{width:18px;height:18px;display:block}@media print{.oc-theme{display:none!important}}</style><script>(function(){var k="oc-theme",r=document.documentElement;function set(v){if(v==="light"||v==="dark")r.setAttribute("data-theme",v);else r.removeAttribute("data-theme")}function sync(){var p=r.getAttribute("data-theme");[].forEach.call(document.querySelectorAll(".oc-theme button"),function(b){var on=b.value===p;b.setAttribute("aria-pressed",on?"true":"false");b.title=on?b.getAttribute("aria-label")+" is on. Click again to follow your device.":b.getAttribute("aria-label")})}try{set(localStorage.getItem(k))}catch(e){}document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".oc-theme button");if(!b)return;var v=b.value===r.getAttribute("data-theme")?null:b.value;set(v);try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}sync()});addEventListener("storage",function(ev){if(ev.key===k){set(ev.newValue);sync()}});if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",sync);else sync()})()</script>
 <style>
 :root {
   --bg: #F4F1EA; --surface: #FFFFFF; --ink: #1B2233; --muted: #525C70; --line: #DDD6C8; --soft: #ECE6DA;
@@ -24,15 +25,21 @@
   --display: "Chakra Petch", "Arial Narrow", system-ui, sans-serif;
   --body: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
+  --btn-ink: #1B2233; --btn-text: #fff; --panel: #1B2233;
+  color-scheme: light;
 }
+/* dark follows the device until the reader picks one with the toggle (the same script and toggle as each crate's tools/theme.py) */
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { color-scheme: dark; --bg: #14161D; --surface: #1C1F29; --ink: #ECE8DF; --muted: #AEB4C2; --line: #333846; --soft: #262A36; --wood-ink: #E3A15C; --skywave: #FF7A45; --patch: #6FD3E8; --layerup: #B9A1EC; --btn-ink: #ECE8DF; --btn-text: #14161D; --panel: #0E1016; } }
+:root[data-theme=dark] { color-scheme: dark; --bg: #14161D; --surface: #1C1F29; --ink: #ECE8DF; --muted: #AEB4C2; --line: #333846; --soft: #262A36; --wood-ink: #E3A15C; --skywave: #FF7A45; --patch: #6FD3E8; --layerup: #B9A1EC; --btn-ink: #ECE8DF; --btn-text: #14161D; --panel: #0E1016; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 var(--body); }
 a { color: var(--wood-ink); }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-.skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 2; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; background: var(--surface); color: var(--ink); padding: 8px 12px; z-index: 2; }
 header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; flex-wrap: wrap; }
 .mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 700 24px/1 var(--display); letter-spacing: .01em; }
 .mark svg { width: 34px; height: 34px; }
+header.top nav { margin-left: auto; }
 nav ul { display: flex; gap: 6px 20px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
 nav a { color: var(--ink); text-decoration: none; font-weight: 700; } nav a:hover { color: var(--wood-ink); text-decoration: underline; }
 .eyebrow { font: 700 13px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--wood-ink); margin: 0 0 12px; }
@@ -41,8 +48,8 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; }
 .hero h1 { font-size: clamp(40px, 6vw, 64px); }
 .lede { font-size: 20px; color: var(--muted); margin: 18px 0 26px; max-width: 34em; }
 .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
-.btn { display: inline-block; padding: 12px 20px; border-radius: 999px; font-weight: 800; text-decoration: none; border: 2px solid var(--ink); }
-.btn.primary { background: var(--ink); color: #fff; } .btn.ghost { color: var(--ink); }
+.btn { display: inline-block; padding: 12px 20px; border-radius: 999px; font-weight: 800; text-decoration: none; border: 2px solid var(--btn-ink); }
+.btn.primary { background: var(--btn-ink); color: var(--btn-text); } .btn.ghost { color: var(--ink); }
 .btn:hover { transform: translateY(-1px); }
 .hero-art { width: 100%; max-width: 380px; justify-self: center; }
 section { padding: 56px 0; } section.alt { background: var(--surface); border-block: 1px solid var(--line); }
@@ -51,7 +58,7 @@ section h2 { font-size: clamp(30px, 4vw, 40px); margin-bottom: 10px; }
 .sub { color: var(--muted); margin: 0 0 28px; max-width: 40em; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; list-style: none; padding: 0; margin: 0; counter-reset: s; }
 .steps li { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 22px; counter-increment: s; }
-.steps li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--wood-ink); color: #fff; font: 700 18px/1 var(--display); margin-bottom: 12px; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #8A4A12; color: #fff; font: 700 18px/1 var(--display); margin-bottom: 12px; }
 .steps h3 { font-size: 22px; margin-bottom: 6px; } .steps p { margin: 0; color: var(--muted); }
 .crates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .crate { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 20px; border-top: 8px solid var(--c); display: flex; flex-direction: column; }
@@ -66,7 +73,7 @@ section h2 { font-size: clamp(30px, 4vw, 40px); margin-bottom: 10px; }
 .open { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 28px; }
 .open div { border-left: 4px solid var(--wood); padding: 2px 0 2px 16px; }
 .open h3 { font-size: 21px; margin-bottom: 4px; } .open p { margin: 0; color: var(--muted); }
-.design { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background: var(--ink); color: #fff; border-radius: 20px; padding: 32px; }
+.design { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background: var(--panel); border: 1px solid var(--line); color: #fff; border-radius: 20px; padding: 32px; }
 .design h2 { color: #fff; } .design p { color: #D5DAE5; margin: 8px 0 0; max-width: 40em; } .design a { color: #FFD08A; }
 .design .btn { border-color: #fff; color: #fff; }
 footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
@@ -86,6 +93,7 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
       Open Crates
     </a>
     <nav aria-label="Main"><ul><li><a href="#how">How it works</a></li><li><a href="#crates">The crates</a></li><li><a href="#open">What open means</a></li><li><a href="https://github.com/opencrates">GitHub</a></li></ul></nav>
+    <span class="oc-theme" role="group" aria-label="Color theme (follows your device until you pick one)"><button type="button" value="light" aria-label="Light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" value="dark" aria-label="Dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></span>
   </header>
 </div>
 
@@ -99,12 +107,12 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
       <div class="ctas"><a class="btn primary" href="/skywave/">See Skywave, the first crate</a><a class="btn ghost" href="#how">How it works</a></div>
     </div>
     <svg class="hero-art" viewBox="0 0 320 260" role="img" aria-label="An open wooden crate with a radio antenna, a robot arm and a printed cube rising out of it">
-      <ellipse cx="160" cy="238" rx="130" ry="14" fill="#E3DCCD"/>
+      <ellipse cx="160" cy="238" rx="130" ry="14" style="fill:var(--soft)"/>
       <path d="M40 120h240v110H40z" fill="#B5651D"/>
       <path d="M40 120h240v14H40zM40 172h240v10H40zM40 216h240v14H40z" fill="#8A4A12"/>
       <path d="M58 134v82M262 134v82" stroke="#8A4A12" stroke-width="8"/>
       <path d="M40 120 18 66l120-14 8 68z" fill="#D2883F"/><path d="M280 120l22-54-120-14-8 68z" fill="#C67730"/>
-      <path d="M96 120V40" stroke="#1B2233" stroke-width="6" stroke-linecap="round"/><circle cx="96" cy="34" r="9" fill="#B83E0C"/>
+      <path d="M96 120V40" style="stroke:var(--ink)" stroke-width="6" stroke-linecap="round"/><circle cx="96" cy="34" r="9" fill="#B83E0C"/>
       <path d="M84 22a17 17 0 0 1 24 0M76 13a28 28 0 0 1 40 0" fill="none" stroke="#B83E0C" stroke-width="4" stroke-linecap="round"/>
       <rect x="140" y="70" width="44" height="50" rx="8" fill="#1F6F8B"/><circle cx="153" cy="90" r="5" fill="#fff"/><circle cx="171" cy="90" r="5" fill="#fff"/><path d="M162 70V56" stroke="#1F6F8B" stroke-width="5"/><circle cx="162" cy="52" r="5" fill="#FFC23C"/>
       <path d="M212 120l12-36h36l12 36z" fill="#6B4FA0"/><path d="M220 96h44M216 108h52" stroke="#4E3880" stroke-width="3"/>
@@ -185,7 +193,7 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
 </main>
 
 <footer>
-  <div class="wrap"><p>Open Crates is a family project, not a company. Site text CC BY-SA 4.0; each crate lists its own licenses. Built with kids, for kids, and for the grown-ups who make the crates.</p></div>
+  <div class="wrap"><p>Open Crates is a family project, not a company. Site text CC BY-SA 4.0; each crate lists its own licenses. Built for any eager minds: kids, teens, and grown-ups who know how awesome building stuff can be.</p></div>
 </footer>
 <!-- Review mode: does nothing unless this browser opened a page with ?edit (README "Review mode") -->
 <script>(function(){try{var q=new URLSearchParams(location.search),k="oc-review";if(q.has("edit")){if(/^(off|0|false|no)$/i.test(q.get("edit")))localStorage.removeItem(k);else localStorage.setItem(k,"1")}if(localStorage.getItem(k)!=="1")return;var s=document.createElement("script");s.src="/review.js";s.dataset.ocReview="";s.dataset.repo="opencrates/opencrates.github.io";s.dataset.kit="index.html";document.head.appendChild(s)}catch(e){}})()</script>

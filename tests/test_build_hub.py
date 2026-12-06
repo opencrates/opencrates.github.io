@@ -51,6 +51,15 @@ def test_an_idea_links_to_its_plan_and_mostly_qualifies_the_cost(tmp_path):
     assert 'style="--c: #6B4FA0"' in out                              # no --layerup in this page's css: use the accent
 
 
+def test_an_in_design_crate_with_a_site_opens_it_but_is_still_not_live(tmp_path):
+    card = {**LAYERUP, "status": "in-design", "site": "https://opencrates.org/layerup/"}
+    out = build_hub.build(PAGE, cards(tmp_path, layerup=card))
+    assert '<a class="go" href="/layerup/">Open LayerUp</a>' in out
+    assert '<span class="dot later"></span>' in out and '<span class="dot"></span>' not in out
+    assert '<span class="facts">Ages 10+ with a grown-up · about $2,300 a year in parts, mostly the printer</span>' in out
+    assert "Early idea: parts researched, not built yet" in out and "Box 1 about" not in out
+
+
 def test_text_is_escaped_but_apostrophes_stay_readable(tmp_path):
     out = build_hub.build(PAGE, cards(tmp_path, skywave={**SKYWAVE, "pitch": "<b>Hi</b> & SparkFun's"}))
     assert "&lt;b&gt;Hi&lt;/b&gt; &amp; SparkFun's" in out

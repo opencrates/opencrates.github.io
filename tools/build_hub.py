@@ -79,7 +79,7 @@ def fetch(url: str) -> dict | None:
 
 def facts_line(c: dict) -> str:
     cost = f"about {about(c['year_cost'])} a year in parts"
-    if c.get("status") != "idea" and c.get("first_cost"):
+    if c.get("status") == "live" and c.get("first_cost"):
         cost += f" (Box 1 about {about(c['first_cost'])})"
     facts = [f for f in c.get("facts") or []]
     cost += "".join(f", {f}" for f in facts if f.startswith("mostly"))

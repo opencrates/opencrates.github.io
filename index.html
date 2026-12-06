@@ -10,6 +10,8 @@
 <meta property="og:title" content="Open Crates: open-source build crates for kids">
 <meta property="og:description" content="One build that grows every month. You make the crate; your kid builds what's in it.">
 <meta property="og:url" content="https://opencrates.org/">
+<meta property="og:site_name" content="Open Crates">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,7 +50,7 @@ section h2 { font-size: clamp(30px, 4vw, 40px); margin-bottom: 10px; }
 .sub { color: var(--muted); margin: 0 0 28px; max-width: 40em; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; list-style: none; padding: 0; margin: 0; counter-reset: s; }
 .steps li { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 22px; counter-increment: s; }
-.steps li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--wood); color: #fff; font: 700 18px/1 var(--display); margin-bottom: 12px; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--wood-ink); color: #fff; font: 700 18px/1 var(--display); margin-bottom: 12px; }
 .steps h3 { font-size: 22px; margin-bottom: 6px; } .steps p { margin: 0; color: var(--muted); }
 .crates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .crate { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 20px; border-top: 8px solid var(--c); display: flex; flex-direction: column; }
@@ -58,7 +60,8 @@ section h2 { font-size: clamp(30px, 4vw, 40px); margin-bottom: 10px; }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: #2E8B57; flex: none; } .dot.later { background: #A39A88; }
 .crate a.go { font-weight: 800; color: var(--c); margin-top: 12px; display: inline-block; }
 .crate a.go::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
-.crate a.go:focus-visible { outline: none; } .crate:has(a.go:focus-visible) { outline: 3px solid var(--c); outline-offset: 3px; }
+.crate a.go:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; }
+.crate .facts { font-size: 15px; color: var(--ink); margin: 0 0 10px; }
 .open { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 28px; }
 .open div { border-left: 4px solid var(--wood); padding: 2px 0 2px 16px; }
 .open h3 { font-size: 21px; margin-bottom: 4px; } .open p { margin: 0; color: var(--muted); }
@@ -91,7 +94,7 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
     <div>
       <p class="eyebrow">Open-source build crates for kids</p>
       <h1>One build that grows every month.</h1>
-      <p class="lede">An Open Crate is a year of monthly boxes that add up to one real thing your kid keeps using: a radio station, a robot, a 3D printing workshop. You pack each box from a free shopping list. Your kid opens it and builds what's inside.</p>
+      <p class="lede">An Open Crate is a year of monthly boxes that add up to one real thing your kid keeps using. You pack each box from a free shopping list. Your kid opens it and builds what's inside. The first one, Skywave, builds a home radio station.</p>
       <div class="ctas"><a class="btn primary" href="/skywave/">See Skywave, the first crate</a><a class="btn ghost" href="#how">How it works</a></div>
     </div>
     <svg class="hero-art" viewBox="0 0 320 260" role="img" aria-label="An open wooden crate with a radio antenna, a robot arm and a printed cube rising out of it">
@@ -111,11 +114,11 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
 <section class="alt" id="how">
   <div class="wrap">
     <h2>How an Open Crate works</h2>
-    <p class="sub">Like a subscription box, except nobody sells it. A grown-up runs the crate; the kid does the building.</p>
+    <p class="sub">Like a subscription box, except nobody sells it. A grown-up runs the crate, about an hour a month; the kid does the building.</p>
     <ol class="steps">
-      <li><h3>You make the crate</h3><p>Each box's parts list is one order per store, with how early to order. Print the mission book, pack the box, pick the day.</p></li>
-      <li><h3>Your kid builds what's in it</h3><p>Most boxes take about an hour, with a picture for every step. Each one adds a new power to the same build.</p></li>
-      <li><h3>It grows instead of piling up</h3><p>Twelve boxes, one thing that stays in use, not twelve kits in a basket. Go faster, go slower, or skip a month.</p></li>
+      <li><h3>You make the crate</h3><p>Each month's parts list is one order per store, with how early to order. Print the mission book (build steps and challenges), pack the box, pick the day.</p></li>
+      <li><h3>Your kid builds what's in it</h3><p>Most boxes take about an hour, with step-by-step guides. Each one adds a new ability to the same build.</p></li>
+      <li><h3>It grows instead of piling up</h3><p>Twelve boxes, one thing that stays in use, not twelve kits in a basket. Go faster, or pause for a month; the boxes build on each other in order.</p></li>
     </ol>
   </div>
 </section>
@@ -129,20 +132,21 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
         <span class="kind">Radio</span>
         <h3>Skywave</h3>
         <p>A home radio station built one box at a time: track planes overhead, catch weather balloons and satellites, and work toward a real ham radio license.</p>
-        <span class="status"><span class="dot"></span>Box 1 ready; boxes 2–12 being written</span>
+        <span class="facts">Ages 12+ · about $1,650 a year in parts (Box 1 about $300) · US stores</span>
+        <span class="status"><span class="dot"></span>Box 1 ready to try; boxes 2–12 being written</span>
         <a class="go" href="/skywave/">Open Skywave</a>
       </article>
       <article class="crate" style="--c: var(--patch)">
         <span class="kind">Robots</span>
         <h3>Patch</h3>
         <p>One robot that gets a new part and a new skill every month, so it keeps getting smarter instead of getting shelved.</p>
-        <span class="status"><span class="dot later"></span>In design</span>
+        <span class="status"><span class="dot later"></span>Early idea</span>
       </article>
       <article class="crate" style="--c: var(--layerup)">
         <span class="kind">3D printing</span>
         <h3>LayerUp</h3>
         <p>A 3D printing workshop that grows layer by layer, one box at a time.</p>
-        <span class="status"><span class="dot later"></span>In design</span>
+        <span class="status"><span class="dot later"></span>Early idea</span>
       </article>
     </div>
   </div>
@@ -151,11 +155,11 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
 <section class="alt" id="open">
   <div class="wrap">
     <h2>What open means here</h2>
-    <p class="sub">Open is the fun part of a crate, and the promise of this one.</p>
+    <p class="sub">You can see, change and share every part of it.</p>
     <div class="open">
       <div><h3>Free plans, for everyone</h3><p>Every parts list, guide and mission book is free to use, change and share (CC BY-SA). The software is MIT-licensed.</p></div>
       <div><h3>Nothing for sale here</h3><p>Buy parts wherever you like. The lists say where, how much, and how early to order, and you decide where to save.</p></div>
-      <div><h3>Your family's data stays home</h3><p>The builds run on your own devices. Nothing leaves the house unless a grown-up turns it on.</p></div>
+      <div><h3>Your family's data stays home</h3><p>The builds run on your own devices, and each crate says exactly what goes out. In Skywave, only a rounded location leaves the house, for the weather forecast; sharing anything else stays off until a grown-up turns it on.</p></div>
       <div><h3>Fix it, change it, share it back</h3><p>Found a cheaper part or a step that tripped you up? Tell us on GitHub, or send the fix.</p></div>
     </div>
   </div>

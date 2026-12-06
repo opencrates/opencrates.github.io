@@ -1,0 +1,8 @@
+# The crates the hub shows, in order. Each publishes a card at <url>crate.json (written in its CI by
+# `opencrate card --out site/dist/crate.json`); tools/build_hub.py turns those cards into the hub's crate cards.
+- slug: skywave
+  url: https://opencrates.org/skywave/
+- slug: patch
+  url: https://opencrates.org/patch/
+- slug: layerup
+  url: https://opencrates.org/layerup/

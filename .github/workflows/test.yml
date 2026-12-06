@@ -9,6 +9,13 @@ permissions:
   contents: read
 
 jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0      # this action has no major-version tag
+      - run: uv run --with pyyaml --with pytest python -m pytest -q tests/test_build_hub.py
+
   browser:
     runs-on: ubuntu-latest
     steps:

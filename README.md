@@ -9,6 +9,15 @@ This repository is the hub site at https://opencrates.org/. Each crate is its ow
 
 Site text is licensed CC BY-SA 4.0 (see `LICENSE`).
 
+## Crate cards
+
+The cards in "The crates" are not typed by hand. `crates.yaml` lists each crate's slug and base URL; each crate's CI
+publishes its card at `<url>crate.json` (`opencrate card`, see the [Open Crate format](https://github.com/opencrates/format)).
+`tools/build_hub.py` fetches them and rewrites `index.html` between the `crates:start` and `crates:end` markers; a
+card it can't fetch keeps its last text. The `crate cards` workflow runs it on every change to the list, by hand
+and every night, and commits `index.html` if it changed. Locally:
+`uv run --with pyyaml python tools/build_hub.py`, and its tests with `uv run --with pyyaml --with pytest python -m pytest tests`.
+
 ## Review mode
 
 Any page on opencrates.org (the hub and every crate's pages) can take revision notes, a little like comments on

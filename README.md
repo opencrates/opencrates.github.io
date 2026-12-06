@@ -28,14 +28,16 @@ opened a page with `?edit`.
    on in that browser, across pages, until you press **Exit** or open a page with `?edit=off`.
 2. Select some words and press **Add note**, or press **Pick a block** (or Alt-click) to note a whole block. Write
    what should change and save (Cmd+Enter). Queued notes are marked on the page and wait in this browser.
-3. Press **File on GitHub**. It opens one new issue in that page's repo, labeled `site-review`, listing every note
+3. Press **File on GitHub**. It opens one new issue in the private repo `opencrates/site-review` (so early
+   nitpicks stay out of public view), labeled `site-review` plus the crate's name, listing every note
    with the quoted words and their context, a link to the spot, a CSS selector and where the words come from
    (for a crate, the `kit/` file or template to change; never the generated `site/dist`). Submit it there, then
    press **Clear**. If there are too many notes for one link, they go on the clipboard to paste into the issue.
 
-To work through the notes, look for open issues labeled `site-review` (each starts with
-`<!-- opencrates-site-review v1 -->`), change the named source, rebuild, run the checks and close the issue from
-the commit.
+To work through the notes, look for open issues in `opencrates/site-review` (each starts with
+`<!-- opencrates-site-review v1 -->` and names the page's repo), change the named source in that repo, rebuild,
+run the checks, push, and close the issue with a link to the commit. Keep public commit messages free of
+references to the private repo.
 
 `review.js` is the whole tool. Crates load it from https://opencrates.org/review.js through the loader their
 `tools/build_site.py` writes into every page. Its browser tests run with `npm ci && npx playwright install chromium

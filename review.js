@@ -10,8 +10,9 @@
  *                  like [["^box-(\\d+)$", "kit/parts.yaml, box $1"]]
  *
  * Select words and press "Add note", or press "Pick a block" (or Alt-click) to note a whole block. Notes wait in
- * this browser (localStorage) across pages; "File on GitHub" opens one prefilled issue per repo, labeled
- * site-review. Nothing is sent anywhere until you submit that issue yourself. MIT License. */
+ * this browser (localStorage) across pages; "File on GitHub" opens one prefilled issue per page repo in the
+ * private opencrates/site-review repo (so early nitpicks stay out of public view), labeled site-review and the
+ * crate's name. Nothing is sent anywhere until you submit that issue yourself. MIT License. */
 (function () {
   "use strict";
   if (window.__ocReview) return;
@@ -24,6 +25,7 @@
   try { cfg.ids = JSON.parse((me && me.dataset.kitIds) || "[]"); } catch (e) { cfg.ids = []; }
 
   var FLAG = "oc-review", STORE = "oc-review-notes", LABEL = "site-review", MAX_URL = 7800;
+  var INBOX = "opencrates/site-review";       // private: only the org's members see the notes
   var api = {};
   window.__ocReview = api;
 
@@ -120,19 +122,24 @@
     return "> " + q.replace(/\n/g, "\n> ");
   }
 
+  // A short name for the page's repo, used as a label and in the title: skywave, patch, layerup, hub.
+  function shortName(repo) { var n = String(repo).split("/").pop(); return n === "opencrates.github.io" ? "hub" : n; }
+
   function issueTitle(notes) {
     var pages = [];
     notes.forEach(function (n) { var p = new URL(n.url).pathname; if (pages.indexOf(p) < 0) pages.push(p); });
-    return "Site review: " + notes.length + " note" + (notes.length === 1 ? "" : "s") + " on " +
+    var who = shortName(notes[0].repo);
+    return who.charAt(0).toUpperCase() + who.slice(1) + ": " + notes.length + " note" + (notes.length === 1 ? "" : "s") + " on " +
       (pages.length === 1 ? pages[0] : pages.length + " pages");
   }
 
   function issueBody(notes) {
     var out = [
       "<!-- opencrates-site-review v1 -->",
-      "Revision notes from review mode on opencrates.org. Make each change in the source named under it " +
-        "(the kit, a template or the build script), never in the generated `site/dist`. " +
-        "Then rebuild, run the checks, and close this issue from the commit.",
+      "Revision notes from review mode on opencrates.org, for **" + notes[0].repo + "**. Make each change there, " +
+        "in the source named under it (the kit, a template or the build script), never in the generated `site/dist`. " +
+        "Then rebuild, run the checks, push, and close this issue with a link to the commit. " +
+        "This repo is private: don't reference it from public commits.",
       "",
     ];
     notes.forEach(function (n, i) {
@@ -152,7 +159,7 @@
   }
 
   function issueUrl(repo, title, body) {
-    return "https://github.com/" + repo + "/issues/new?labels=" + encodeURIComponent(LABEL) +
+    return "https://github.com/" + INBOX + "/issues/new?labels=" + encodeURIComponent(LABEL + "," + shortName(repo)) +
       "&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
   }
 
@@ -183,7 +190,7 @@
   }
 
   api.cssPath = cssPath; api.kitHint = kitHint; api.issueBody = issueBody; api.issueTitle = issueTitle;
-  api.issueUrl = issueUrl; api.findRange = findRange; api.load = load; api.cfg = cfg;
+  api.issueUrl = issueUrl; api.INBOX = INBOX; api.findRange = findRange; api.load = load; api.cfg = cfg;
 
   // ---------- the panel (in a shadow root, so page styles and ours never mix) ----------
 

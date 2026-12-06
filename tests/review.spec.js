@@ -122,7 +122,7 @@ test("an empty note isn't saved, Esc cancels, and notes can be deleted", async (
   await expect(page.getByRole("button", { name: "File on GitHub" })).toBeDisabled();
 });
 
-test("File on GitHub opens one labeled issue for this repo with every note; other repos' notes wait", async ({ page }) => {
+test("File on GitHub opens one labeled issue in the private inbox for this repo's notes; other repos' notes wait", async ({ page }) => {
   await page.goto("/fixture.html?edit");
   await page.evaluate(() => localStorage.setItem("oc-review-notes", JSON.stringify([
     { id: "z", repo: "opencrates/patch", url: "https://opencrates.org/patch/", note: "elsewhere", quote: "q", selector: "body", kind: "block" }])));
@@ -135,12 +135,14 @@ test("File on GitHub opens one labeled issue for this repo with every note; othe
   await page.getByRole("button", { name: "File on GitHub" }).click();
   const [url] = await page.evaluate(() => window.opened);
   const u = new URL(url);
-  expect(u.origin + u.pathname).toBe("https://github.com/opencrates/skywave/issues/new");
-  expect(u.searchParams.get("labels")).toBe("site-review");
-  expect(u.searchParams.get("title")).toBe("Site review: 1 note on /fixture.html");
+  expect(u.origin + u.pathname).toBe("https://github.com/opencrates/site-review/issues/new");   // private, not the public repo
+  expect(u.searchParams.get("labels")).toBe("site-review,skywave");
+  expect(u.searchParams.get("title")).toBe("Skywave: 1 note on /fixture.html");
   const body = u.searchParams.get("body");
   expect(body).toContain("<!-- opencrates-site-review v1 -->");
+  expect(body).toContain("for **opencrates/skywave**");
   expect(body).toContain("never in the generated `site/dist`");
+  expect(body).toContain("don't reference it from public commits");
   expect(body).toContain("Three weeks, & say why");
   expect(body).toContain("**two weeks**");
   expect(body).toContain("- Source: `kit/parts.yaml, box 3 (mission 03)`");
@@ -166,6 +168,7 @@ test("too many notes for one link go on the clipboard instead", async ({ page, c
   const [url] = await page.evaluate(() => window.opened);
   expect(url.length).toBeLessThan(7800);
   expect(new URL(url).searchParams.get("body")).toContain("Paste the review notes here");
+  expect(new URL(url).pathname).toBe("/opencrates/site-review/issues/new");
   const clip = await page.evaluate(() => navigator.clipboard.readText());
   expect(clip).toContain("Note 39");
 });
@@ -177,6 +180,11 @@ test("the hub page itself can be reviewed, with notes pointing at index.html", a
   await page.getByRole("button", { name: "Save note" }).click();
   const [n] = await notes(page);
   expect(n).toMatchObject({ repo: "opencrates/opencrates.github.io", kit: "index.html", kind: "block" });
+  await page.getByRole("button", { name: "File on GitHub" }).click();
+  const u = new URL((await page.evaluate(() => window.opened))[0]);
+  expect(u.pathname).toBe("/opencrates/site-review/issues/new");
+  expect(u.searchParams.get("labels")).toBe("site-review,hub");
+  expect(u.searchParams.get("title")).toMatch(/^Hub: 1 note on \/$/);
 });
 
 test("Exit takes every handler away: Alt-click and links work normally again", async ({ page }) => {

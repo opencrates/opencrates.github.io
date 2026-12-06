@@ -10,7 +10,7 @@ A card's fields: name, category, pitch, ages, year_cost, first_cost, facts, stat
 - A crate whose status is `idea`, or that has no site, links "See the plan" to its repo; otherwise "Open <Name>" to
   its site (a link on opencrates.org is kept relative, like the hub's own).
 - Costs say "about": to the nearest dollar under $1,000, to the nearest $50 above. A live crate also shows what its
-  first box costs.
+  first unit costs, in the crate's own word for it ("Mission 1 about $300"; "Box" if it names none).
 - Each fact follows the cost after " · ". A fact that starts with "mostly" qualifies the cost instead, after a comma.
 - The card's color is the hub's own `--<slug>` color (which has a dark-mode twin) when index.html defines one, else
   the crate's `accent`.
@@ -77,10 +77,16 @@ def fetch(url: str) -> dict | None:
         return None
 
 
+def unit_name(c: dict) -> str:
+    """What the crate calls each month's unit (Mission, Box, ...), from its own crate.json; Box if it names none."""
+    name = (c.get("unit") or {}).get("name") if isinstance(c.get("unit"), dict) else None
+    return name.strip() if isinstance(name, str) and name.strip() else "Box"
+
+
 def facts_line(c: dict) -> str:
     cost = f"about {about(c['year_cost'])} a year in parts"
     if c.get("status") == "live" and c.get("first_cost"):
-        cost += f" (Box 1 about {about(c['first_cost'])})"
+        cost += f" ({unit_name(c)} 1 about {about(c['first_cost'])})"
     facts = [f for f in c.get("facts") or []]
     cost += "".join(f", {f}" for f in facts if f.startswith("mostly"))
     parts = [f"Ages {c['ages']}", cost] + [f for f in facts if not f.startswith("mostly")]

@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build_hub  # noqa: E402
 
 SKYWAVE = {"name": "Skywave", "category": "Radio", "pitch": "A home radio station.", "ages": "12+", "status": "live",
-           "status_line": "Mission 1 ready to try", "year_cost": 1652.29, "first_cost": 300.24, "facts": ["US stores"],
+           "status_line": "Mission 1 ready to try", "year_cost": 1652.29, "first_cost": 300.24, "facts": ["US stores"], "unit": {"name": "Mission"},
            "accent": "#B83E0C", "site": "https://opencrates.org/skywave/", "repo": "https://github.com/opencrates/skywave"}
 LAYERUP = {"name": "LayerUp", "category": "3D printing", "pitch": "Build a printer.", "ages": "10+ with a grown-up",
            "status": "idea", "status_line": "Early idea: parts researched, not built yet", "year_cost": 2290.23,
@@ -38,16 +38,28 @@ def test_costs_are_about():
 def test_a_live_crate_card(tmp_path):
     out = build_hub.build(PAGE, cards(tmp_path, skywave=SKYWAVE))
     assert 'style="--c: var(--skywave)"' in out                       # the hub's own color, which has a dark twin
-    assert '<span class="facts">Ages 12+ · about $1,650 a year in parts (Box 1 about $300) · US stores</span>' in out
+    assert '<span class="facts">Ages 12+ · about $1,650 a year in parts (Mission 1 about $300) · US stores</span>' in out
     assert '<span class="status"><span class="dot"></span>Mission 1 ready to try</span>' in out
     assert '<a class="go" href="/skywave/">Open Skywave</a>' in out
+
+
+@pytest.mark.parametrize("unit, word", [({"name": "Mission"}, "Mission"), ({"name": "Box"}, "Box"), ({"name": "Build"}, "Build"),
+                                        (None, "Box"), ({}, "Box"), ({"name": "  "}, "Box"), ("Mission", "Box")])
+def test_the_first_unit_cost_uses_the_crates_own_unit_word(tmp_path, unit, word):
+    out = build_hub.build(PAGE, cards(tmp_path, skywave={**SKYWAVE, "unit": unit}))
+    assert f"({word} 1 about $300)" in out
+
+
+def test_the_unit_word_is_escaped(tmp_path):
+    out = build_hub.build(PAGE, cards(tmp_path, skywave={**SKYWAVE, "unit": {"name": "<b>"}}))
+    assert "(&lt;b&gt; 1 about $300)" in out
 
 
 def test_an_idea_links_to_its_plan_and_mostly_qualifies_the_cost(tmp_path):
     out = build_hub.build(PAGE, cards(tmp_path, layerup=LAYERUP))
     assert '<a class="go" href="https://github.com/opencrates/layerup">See the plan</a>' in out
     assert '<span class="facts">Ages 10+ with a grown-up · about $2,300 a year in parts, mostly the printer</span>' in out
-    assert '<span class="dot later"></span>' in out and "Box 1 about" not in out
+    assert '<span class="dot later"></span>' in out and "1 about" not in out
     assert 'style="--c: #6B4FA0"' in out                              # no --layerup in this page's css: use the accent
 
 
@@ -57,7 +69,7 @@ def test_an_in_design_crate_with_a_site_opens_it_but_is_still_not_live(tmp_path)
     assert '<a class="go" href="/layerup/">Open LayerUp</a>' in out
     assert '<span class="dot later"></span>' in out and '<span class="dot"></span>' not in out
     assert '<span class="facts">Ages 10+ with a grown-up · about $2,300 a year in parts, mostly the printer</span>' in out
-    assert "Early idea: parts researched, not built yet" in out and "Box 1 about" not in out
+    assert "Early idea: parts researched, not built yet" in out and "1 about" not in out
 
 
 def test_text_is_escaped_but_apostrophes_stay_readable(tmp_path):

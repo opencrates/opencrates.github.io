@@ -24,7 +24,7 @@
   };
   try { cfg.ids = JSON.parse((me && me.dataset.kitIds) || "[]"); } catch (e) { cfg.ids = []; }
 
-  var FLAG = "oc-review", STORE = "oc-review-notes", LABEL = "site-review", MAX_URL = 7800;
+  var FLAG = "oc-review", STORE = "oc-review-notes", FILED = "oc-review-filed", LABEL = "site-review", MAX_URL = 7800;
   var INBOX = "opencrates/site-review";       // private: only the org's members see the notes
   var api = {};
   window.__ocReview = api;
@@ -231,7 +231,7 @@
         '<div class="idle"><p class="hint">Select words and press Add note, or pick a whole block. Notes wait here, across pages, until you file them.</p>' +
           '<div class="row"><button class="pickbtn">Pick a block</button></div></div>' +
         '<ol class="list"></ol>' +
-        '<div class="row"><button class="go file">File on GitHub</button><button class="copy">Copy</button><button class="clear">Clear</button><button class="exit">Exit</button></div>' +
+        '<div class="row"><button class="go file">File on GitHub</button><button class="copy">Copy</button><button class="clear">Clear</button><button class="undo" hidden>Undo</button><button class="exit">Exit</button></div>' +
         '<p class="msg" aria-live="polite"></p>' +
         '<textarea class="out" readonly hidden aria-label="Notes as Markdown"></textarea>' +
       '</div>' +
@@ -271,6 +271,7 @@
       li.append(tx, meta, del); list.appendChild(li);
     });
     ["file", "copy", "clear"].forEach(function (c) { $("." + c).disabled = !notes.length; });
+    $(".undo").hidden = !lastFiled().some(function (n) { return n.repo === cfg.repo; });
     drawMarks();
   }
 
@@ -312,7 +313,7 @@
   function commit() {
     if (!pending) return;
     if (!ta.value.trim()) { say("Write what should change first."); ta.focus(); return; }
-    var notes = load(); notes.push(makeNote(pending, ta.value)); save(notes);
+    var notes = load(); notes.push(makeNote(pending, ta.value)); save(notes); localStorage.removeItem(FILED);
     closeEditor(); var s = getSelection(); if (s) s.removeAllRanges(); render(); say("Saved. It waits here until you file it.");
   }
 
@@ -387,18 +388,46 @@
     var title = issueTitle(notes), body = issueBody(notes), url = issueUrl(cfg.repo, title, body);
     if (url.length <= MAX_URL) {
       out.hidden = true;
-      window.open(url, "_blank", "noopener");
-      say("Opened a new issue on GitHub. Submit it there, then Clear these notes.");
+      if (!openTab(url)) { say("The browser blocked the GitHub tab, so your notes are still here. Allow pop-ups for this site and try again."); return; }
+      filed(notes, "Opened a new issue on GitHub with these notes, and cleared them here. Submit it there.");
       return;
     }
     // too long for one link: the notes go on the clipboard (or in the box below) to paste into the issue
     // start the clipboard write while this page still has focus, then open the issue while the click still counts
     var copied = copy(body);
-    window.open(issueUrl(cfg.repo, title, "<!-- opencrates-site-review v1 -->\nPaste the review notes here."), "_blank", "noopener");
+    var opened = openTab(issueUrl(cfg.repo, title, "<!-- opencrates-site-review v1 -->\nPaste the review notes here."));
     copied.then(function (ok) {
-      say(ok ? "Too many notes for one link: they're on your clipboard. Paste them into the issue."
-             : "Too many notes for one link, and the clipboard is blocked: copy them from the box below into the issue.");
+      if (!opened) say("The browser blocked the GitHub tab, so your notes are still here" + (ok ? " (and on your clipboard)" : "") + ". Allow pop-ups for this site and try again.");
+      else if (ok) filed(notes, "Too many notes for one link: they're on your clipboard, and cleared here. Paste them into the issue.");
+      else say("Too many notes for one link, and the clipboard is blocked: copy them from the box below into the issue.");
     });
+  });
+
+  // A new tab for GitHub. Without "noopener" in the features, window.open says whether a pop-up blocker stopped it;
+  // the new tab still can't reach back into this page.
+  function openTab(url) {
+    var w = window.open(url, "_blank");
+    if (!w) return false;
+    try { w.opener = null; } catch (e) { /* already cut off */ }
+    return true;
+  }
+
+  // Once the notes are on their way to GitHub, the queue empties. Undo puts them back until the next note or filing;
+  // the filed notes are kept in this browser too, so a reload before Undo loses nothing.
+  function lastFiled() { try { return JSON.parse(localStorage.getItem(FILED) || "[]"); } catch (e) { return []; } }
+  function filed(notes, text) {
+    var ids = notes.map(function (n) { return n.id; }), now = load();
+    var gone = now.filter(function (n) { return ids.indexOf(n.id) >= 0; });     // only notes still queued (another tab may have deleted one)
+    if (!gone.length) { render(); say(text); return; }                         // another tab already filed these
+    save(now.filter(function (n) { return ids.indexOf(n.id) < 0; }));       // shrink the queue first, so the copy fits
+    try { localStorage.setItem(FILED, JSON.stringify(gone)); } catch (e) { /* no room for Undo: the issue has the notes */ }
+    render(); say(text);
+  }
+  $(".undo").addEventListener("click", function () {
+    var have = load(), ids = have.map(function (n) { return n.id; });
+    var back = lastFiled().filter(function (n) { return ids.indexOf(n.id) < 0; });
+    localStorage.removeItem(FILED);                                            // free its room before the queue grows back
+    save(have.concat(back)); render(); say("Your notes are back in the queue.");
   });
   $(".copy").addEventListener("click", function () {
     copy(issueTitle(mine()) + "\n\n" + issueBody(mine())).then(function (ok) {

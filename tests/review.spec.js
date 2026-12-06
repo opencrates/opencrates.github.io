@@ -23,7 +23,7 @@ test.beforeEach(async ({ page }, info) => {
   page.on("pageerror", e => errors.push(String(e)));
   info.pageErrors = errors;
   // record what "File on GitHub" opens instead of opening it
-  await page.addInitScript(() => { window.opened = []; window.open = url => { window.opened.push(url); return null; }; });
+  await page.addInitScript(() => { window.opened = []; window.open = url => { window.opened.push(url); return window.blockPopups ? null : {}; }; });
 });
 test.afterEach(async ({}, info) => { expect(info.pageErrors, "no script errors").toEqual([]); });
 
@@ -132,6 +132,7 @@ test("File on GitHub opens one labeled issue in the private inbox for this repo'
   await page.getByPlaceholder(/What should change/).fill("Three weeks, & say why");
   await page.getByRole("button", { name: "Save note" }).click();
   await expect(panel(page)).toContainText("1 queued");      // the Patch note isn't listed here
+  const queued = await notes(page);
   await page.getByRole("button", { name: "File on GitHub" }).click();
   const [url] = await page.evaluate(() => window.opened);
   const u = new URL(url);
@@ -148,6 +149,14 @@ test("File on GitHub opens one labeled issue in the private inbox for this repo'
   expect(body).toContain("- Source: `kit/parts.yaml, box 3 (mission 03)`");
   expect(body).toMatch(/- Page: http:\/\/localhost:\d+\/fixture\.html#box-3/);
   expect(body).toContain("- Element: `#box-3 > p:nth-of-type(1)`");
+  // filing empties this repo's queue (the Patch note waits), and Undo brings the notes back
+  expect((await notes(page)).map(n => n.repo)).toEqual(["opencrates/patch"]);
+  await expect(panel(page)).toContainText("cleared them here");
+  await expect(page.locator("oc-review .mark")).toHaveCount(0);
+  await page.reload();                                       // a reload before Undo loses nothing
+  await page.getByRole("button", { name: "Undo" }).click();
+  expect(await notes(page)).toEqual(queued);
+  await expect(page.getByRole("button", { name: "Undo" })).toBeHidden();
   // Clear removes only this repo's notes
   page.once("dialog", d => d.accept());
   await page.getByRole("button", { name: "Clear" }).click();
@@ -171,6 +180,7 @@ test("too many notes for one link go on the clipboard instead", async ({ page, c
   expect(new URL(url).pathname).toBe("/opencrates/site-review/issues/new");
   const clip = await page.evaluate(() => navigator.clipboard.readText());
   expect(clip).toContain("Note 39");
+  expect(await notes(page)).toEqual([]);                    // on the clipboard, so the queue is cleared
 });
 
 test("the hub page itself can be reviewed, with notes pointing at index.html", async ({ page }) => {
@@ -311,4 +321,59 @@ test("/ and /index.html are the same page, and emoji at a context edge stay whol
   expect(() => encodeURIComponent(n.prefix + n.suffix)).not.toThrow();
   await page.getByRole("button", { name: "File on GitHub" }).click();
   expect(await page.evaluate(() => window.opened.length)).toBe(1);
+});
+
+test("too many notes and a blocked clipboard: the notes stay queued", async ({ page }) => {
+  await page.addInitScript(() => { Object.defineProperty(navigator, "clipboard", { value: { writeText: () => Promise.reject(new Error("blocked")) } }); });
+  await page.goto("/fixture.html?edit");
+  await page.evaluate(() => {
+    const many = Array.from({ length: 40 }, (_, i) => ({ id: "n" + i, repo: "opencrates/skywave", url: location.origin + "/fixture.html",
+      kind: "block", quote: "x".repeat(150), note: "Note " + i + " " + "y".repeat(120), selector: "body > p", kit: "kit/parts.yaml" }));
+    localStorage.setItem("oc-review-notes", JSON.stringify(many));
+  });
+  await page.reload();
+  await page.getByRole("button", { name: "File on GitHub" }).click();
+  await expect(panel(page)).toContainText("clipboard is blocked");
+  expect(await notes(page)).toHaveLength(40);
+  await expect(page.getByRole("button", { name: "Undo" })).toBeHidden();
+});
+
+test("Undo puts back exactly the notes that were filed", async ({ page }) => {
+  await page.goto("/fixture.html?edit");
+  await page.locator(".other").click({ modifiers: ["Alt"] });
+  await page.getByPlaceholder(/What should change/).fill("Cut this");
+  await page.getByRole("button", { name: "Save note" }).click();
+  const before = await notes(page);
+  await page.getByRole("button", { name: "File on GitHub" }).click();
+  expect(await notes(page)).toEqual([]);
+  await page.getByRole("button", { name: "Undo" }).click();
+  expect(await notes(page)).toEqual(before);
+  await expect(page.getByRole("button", { name: "Undo" })).toBeHidden();
+});
+
+test("a blocked GitHub tab leaves the notes queued", async ({ page }) => {
+  await page.goto("/fixture.html?edit");
+  await page.evaluate(() => { window.blockPopups = true; });
+  await page.locator(".other").click({ modifiers: ["Alt"] });
+  await page.getByPlaceholder(/What should change/).fill("Cut this");
+  await page.getByRole("button", { name: "Save note" }).click();
+  await page.getByRole("button", { name: "File on GitHub" }).click();
+  await expect(panel(page)).toContainText("blocked the GitHub tab");
+  expect(await notes(page)).toHaveLength(1);
+});
+
+test("too many notes and a blocked GitHub tab: the notes stay queued even when copied", async ({ page, context, baseURL }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: baseURL });
+  await page.goto("/fixture.html?edit");
+  await page.evaluate(() => {
+    window.blockPopups = true;
+    const many = Array.from({ length: 40 }, (_, i) => ({ id: "n" + i, repo: "opencrates/skywave", url: location.origin + "/fixture.html",
+      kind: "block", quote: "x".repeat(150), note: "Note " + i + " " + "y".repeat(120), selector: "body > p", kit: "kit/parts.yaml" }));
+    localStorage.setItem("oc-review-notes", JSON.stringify(many));
+  });
+  await page.reload();
+  await page.evaluate(() => { window.blockPopups = true; });
+  await page.getByRole("button", { name: "File on GitHub" }).click();
+  await expect(panel(page)).toContainText("blocked the GitHub tab");
+  expect(await notes(page)).toHaveLength(40);
 });

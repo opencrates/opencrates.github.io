@@ -31,8 +31,9 @@ opened a page with `?edit`.
 3. Press **File on GitHub**. It opens one new issue in the private repo `opencrates/site-review` (so early
    nitpicks stay out of public view), labeled `site-review` plus the crate's name, listing every note
    with the quoted words and their context, a link to the spot, a CSS selector and where the words come from
-   (for a crate, the `kit/` file or template to change; never the generated `site/dist`). Submit it there, then
-   press **Clear**. If there are too many notes for one link, they go on the clipboard to paste into the issue.
+   (for a crate, the `kit/` file or template to change; never the generated `site/dist`). Submit it there. The
+   queue clears itself once the issue opens, and **Undo** brings the notes back. If there are too many notes for
+   one link, they go on the clipboard to paste into the issue (and stay queued if the clipboard is blocked).
 
 To work through the notes, look for open issues in `opencrates/site-review` (each starts with
 `<!-- opencrates-site-review v1 -->` and names the page's repo), change the named source in that repo, rebuild,

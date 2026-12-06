@@ -187,5 +187,7 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
 <footer>
   <div class="wrap"><p>Open Crates is a family project, not a company. Site text CC BY-SA 4.0; each crate lists its own licenses. Built with kids, for kids, and for the grown-ups who make the crates.</p></div>
 </footer>
+<!-- Review mode: does nothing unless this browser opened a page with ?edit (README "Review mode") -->
+<script>(function(){try{var q=new URLSearchParams(location.search),k="oc-review";if(q.has("edit")){if(/^(off|0|false|no)$/i.test(q.get("edit")))localStorage.removeItem(k);else localStorage.setItem(k,"1")}if(localStorage.getItem(k)!=="1")return;var s=document.createElement("script");s.src="/review.js";s.dataset.ocReview="";s.dataset.repo="opencrates/opencrates.github.io";s.dataset.kit="index.html";document.head.appendChild(s)}catch(e){}})()</script>
 </body>
 </html>

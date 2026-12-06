@@ -1,0 +1,14 @@
+{
+  "name": "opencrates-hub-tests",
+  "private": true,
+  "description": "Browser tests for the hub page and review mode (review.js). The site itself is plain HTML with no build.",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

@@ -16,7 +16,7 @@ LAYERUP = {"name": "LayerUp", "category": "3D printing", "pitch": "Build a print
            "status": "idea", "status_line": "Early idea: parts researched, not built yet", "year_cost": 2290.23,
            "first_cost": 750.4, "facts": ["mostly the printer"], "accent": "#6B4FA0", "site": None,
            "repo": "https://github.com/opencrates/layerup"}
-PAGE = "<style>:root { --skywave: #B83E0C; }</style><div>\n    " + build_hub.START + "\n    " + build_hub.END + "\n</div>"
+PAGE = "<style>:root { --hub-crate-skywave: #B83E0C; }</style><div>\n    " + build_hub.START + "\n    " + build_hub.END + "\n</div>"
 
 
 def cards(tmp_path, **by_slug):
@@ -37,7 +37,7 @@ def test_costs_are_about():
 
 def test_a_live_crate_card(tmp_path):
     out = build_hub.build(PAGE, cards(tmp_path, skywave=SKYWAVE))
-    assert 'style="--c: var(--skywave)"' in out                       # the hub's own color, which has a dark twin
+    assert 'style="--c: var(--hub-crate-skywave)"' in out                       # the hub's own color, which has a dark twin
     assert '<span class="facts">Ages 12+ · about $1,650 a year in parts (Mission 1 about $300) · US stores</span>' in out
     assert '<span class="status"><span class="dot"></span>Mission 1 ready to try</span>' in out
     assert '<a class="go" href="/skywave/">Open Skywave</a>' in out

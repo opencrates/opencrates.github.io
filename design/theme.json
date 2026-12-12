@@ -1,0 +1,21 @@
+{
+  "$comment": "The hub's theme: the Open Crates foundation as it is, plus each listed crate's card color in light and dark. Build with tools/build_design.py; the foundation is opencrate.design (DESIGN.md in opencrates/format).",
+  "name": "Open Crates",
+  "slug": "opencrates",
+  "prefix": "hub",
+  "about": "The shared foundation every Open Crate's pages are built on: warm paper, crate brown and navy ink, Chakra Petch titles, Nunito text and JetBrains Mono labels. Each crate's theme changes the colors and adds its own tokens; it never changes the scales, so every crate looks like one family.",
+  "own": {
+    "light": {"crate-skywave": "#B83E0C", "crate-patch": "#1F6F8B", "crate-layerup": "#6B4FA0"},
+    "dark": {"crate-skywave": "#FF7A45", "crate-patch": "#6FD3E8", "crate-layerup": "#B9A1EC"}
+  },
+  "notes": {
+    "crate-skywave": "Skywave's card on the hub: its accent-ink, so its label and link read as text.",
+    "crate-patch": "Patch's card on the hub.",
+    "crate-layerup": "LayerUp's card on the hub."
+  },
+  "contrast": [
+    {"fg": "hub-crate-skywave", "bg": "surface", "min": 4.5, "for": "Skywave's card label and link"},
+    {"fg": "hub-crate-patch", "bg": "surface", "min": 4.5, "for": "Patch's card label and link"},
+    {"fg": "hub-crate-layerup", "bg": "surface", "min": 4.5, "for": "LayerUp's card label and link"}
+  ]
+}

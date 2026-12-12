@@ -13,85 +13,62 @@
 <meta property="og:site_name" content="Open Crates">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
-<style>.oc-theme{display:inline-flex;gap:2px;padding:2px;border:1px solid rgba(128,128,128,.5);border-radius:999px;vertical-align:middle;flex:none}.oc-theme button{appearance:none;background:none;border:0;margin:0;padding:0;font:inherit;color:inherit;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:999px;opacity:.7}.oc-theme button:hover{opacity:1}.oc-theme button[aria-pressed=true]{opacity:1;box-shadow:inset 0 0 0 2px currentColor}.oc-theme button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oc-theme svg{width:18px;height:18px;display:block}@media print{.oc-theme{display:none!important}}</style><script>(function(){var k="oc-theme",r=document.documentElement;function set(v){if(v==="light"||v==="dark")r.setAttribute("data-theme",v);else r.removeAttribute("data-theme")}function sync(){var p=r.getAttribute("data-theme");[].forEach.call(document.querySelectorAll(".oc-theme button"),function(b){var on=b.value===p;b.setAttribute("aria-pressed",on?"true":"false");b.title=on?b.getAttribute("aria-label")+" is on. Click again to follow your device.":b.getAttribute("aria-label")})}try{set(localStorage.getItem(k))}catch(e){}document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".oc-theme button");if(!b)return;var v=b.value===r.getAttribute("data-theme")?null:b.value;set(v);try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}sync()});addEventListener("storage",function(ev){if(ev.key===k){set(ev.newValue);sync()}});if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",sync);else sync()})()</script>
+<!-- design:start --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Nunito:wght@400;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap"><style>:root{color-scheme:light;--oc-wood-300:#D2883F;--oc-wood-400:#C67730;--oc-wood-500:#B5651D;--oc-wood-700:#8A4A12;--oc-wood-200:#E3A15C;--oc-sun-400:#FFC23C;--oc-paper-50:#F4F1EA;--oc-paper-100:#ECE6DA;--oc-paper-200:#DDD6C8;--oc-navy-900:#1B2233;--oc-navy-600:#525C70;--oc-night-950:#0E1016;--oc-night-900:#14161D;--oc-night-850:#1C1F29;--oc-night-800:#262A36;--oc-night-700:#333846;--oc-fog-100:#ECE8DF;--oc-fog-300:#AEB4C2;--oc-green-700:#17754A;--oc-green-300:#4FD39A;--oc-amber-700:#8A5A0B;--oc-amber-300:#F2B84B;--oc-red-700:#B42318;--oc-red-300:#FF8A8A;--oc-white:#FFFFFF;--oc-black:#000000;--oc-font-display:"Chakra Petch","Arial Narrow",system-ui,sans-serif;--oc-font-body:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;--oc-font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;--oc-text-2xs:11px;--oc-text-xs:12px;--oc-text-sm:13px;--oc-text-md:14px;--oc-text-base-sm:15px;--oc-text-base:17px;--oc-text-lg:19px;--oc-text-xl:21px;--oc-text-2xl:24px;--oc-text-3xl:28px;--oc-text-h3:21px;--oc-text-h2:clamp(26px,4vw,36px);--oc-text-h1:clamp(34px,6vw,56px);--oc-text-hero:clamp(44px,7vw,76px);--oc-text-stat:28px;--oc-weight-regular:400;--oc-weight-semibold:600;--oc-weight-bold:700;--oc-weight-heavy:800;--oc-weight-black:900;--oc-leading-tight:1.1;--oc-leading-snug:1.3;--oc-leading-body:1.55;--oc-tracking-display:-0.01em;--oc-tracking-label:0.12em;--oc-tracking-wide:0.14em;--oc-space-0:0;--oc-space-1:4px;--oc-space-2:8px;--oc-space-3:12px;--oc-space-4:16px;--oc-space-5:20px;--oc-space-6:24px;--oc-space-7:32px;--oc-space-8:40px;--oc-space-9:56px;--oc-space-10:72px;--oc-radius-xs:4px;--oc-radius-sm:8px;--oc-radius-md:12px;--oc-radius-lg:16px;--oc-radius-xl:24px;--oc-radius-pill:999px;--oc-border-hair:1px;--oc-border-thick:2px;--oc-border-rule:4px;--oc-border-top:6px;--oc-duration-instant:80ms;--oc-duration-fast:120ms;--oc-duration-base:200ms;--oc-duration-slow:400ms;--oc-duration-gentle:700ms;--oc-ease-out:cubic-bezier(.2,.7,.2,1);--oc-ease-in-out:cubic-bezier(.65,0,.35,1);--oc-ease-spring:cubic-bezier(.34,1.56,.64,1);--oc-layout-wrap:980px;--oc-layout-wrap-wide:1160px;--oc-layout-measure:62ch;--oc-layout-gutter:max(16px,4vw);--oc-layout-band:clamp(32px,5vw,64px);--oc-z-raised:1;--oc-z-sticky:10;--oc-z-overlay:30;--oc-z-toast:40;--oc-icon-sm:16px;--oc-icon-md:20px;--oc-icon-lg:24px;--oc-icon-xl:32px;--oc-icon-2xl:40px;--oc-icon-stroke:2;--oc-target-min:44px;--oc-target-touch:56px;--oc-target-kiosk:64px;--oc-focus-width:3px;--oc-focus-offset:2px;--oc-print-paper:#FFFFFF;--oc-print-muted:#333344;--oc-print-faint:#555566;--oc-print-line:#888899;--oc-print-rule:#BBBBCC;--oc-unit-text:#FFFFFF;--oc-print-ink:#1B2233;--oc-print-accent:#8A4A12;--oc-print-soft:#ECE6DA;--oc-bg:#F4F1EA;--oc-surface:#FFFFFF;--oc-sunken:#ECE6DA;--oc-line:#DDD6C8;--oc-ink:#1B2233;--oc-ink-muted:#525C70;--oc-accent:#B5651D;--oc-accent-ink:#8A4A12;--oc-on-accent:#FFFFFF;--oc-accent-deep:#8A4A12;--oc-on-accent-ink:#FFFFFF;--oc-action:#1B2233;--oc-on-action:#FFFFFF;--oc-focus:#8A4A12;--oc-link:#8A4A12;--oc-ok:#17754A;--oc-warn:#8A5A0B;--oc-danger:#B42318;--oc-note-bg:#FFF4D6;--oc-note-line:#E7B53A;--oc-note-ink:#7A5200;--oc-night:#1B2233;--oc-night-raised:#262E42;--oc-night-line:#3A4560;--oc-night-alt:#1E3533;--oc-night-alt-line:#36564F;--oc-on-night:#FFFFFF;--oc-on-night-muted:#D5DAE5;--oc-glow:#FFD08A;--oc-on-glow:#1B2233;--oc-bar:#D2883F;--oc-bar-deep:#8A4A12;--oc-bar-edge:#F0B27A;--oc-bar-hot:#FFC23C;--oc-bar-hot-deep:#C98B00;--oc-bar-hot-edge:#FFE0A0;--oc-dot-ready:#2E8B57;--oc-dot-later:#857B69;--oc-scrim:rgba(14,16,22,.72);--oc-shade:rgba(0,0,0,.18);--oc-selection:#FFD08A;--oc-shadow-1:0 1px 2px rgba(27,34,51,.08);--oc-shadow-2:0 2px 4px rgba(27,34,51,.06),0 8px 24px -8px rgba(27,34,51,.18);--oc-shadow-3:0 4px 8px rgba(27,34,51,.08),0 24px 56px -16px rgba(27,34,51,.35);--hub-crate-skywave:#B83E0C;--hub-crate-patch:#1F6F8B;--hub-crate-layerup:#6B4FA0}@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--oc-bg:#14161D;--oc-surface:#1C1F29;--oc-sunken:#262A36;--oc-line:#333846;--oc-ink:#ECE8DF;--oc-ink-muted:#AEB4C2;--oc-accent:#E3A15C;--oc-accent-ink:#E3A15C;--oc-on-accent:#14161D;--oc-accent-deep:#7A4A1E;--oc-on-accent-ink:#14161D;--oc-action:#ECE8DF;--oc-on-action:#14161D;--oc-focus:#E3A15C;--oc-link:#E3A15C;--oc-ok:#4FD39A;--oc-warn:#F2B84B;--oc-danger:#FF8A8A;--oc-note-bg:#2A230F;--oc-note-line:#8A6A1A;--oc-note-ink:#F2C14E;--oc-night:#0E1016;--oc-night-raised:#1C1F29;--oc-night-line:#333846;--oc-night-alt:#18272A;--oc-night-alt-line:#2D4A48;--oc-on-night:#FFFFFF;--oc-on-night-muted:#D5DAE5;--oc-glow:#FFD08A;--oc-on-glow:#14161D;--oc-bar:#D2883F;--oc-bar-deep:#8A4A12;--oc-bar-edge:#F0B27A;--oc-bar-hot:#FFC23C;--oc-bar-hot-deep:#C98B00;--oc-bar-hot-edge:#FFE0A0;--oc-dot-ready:#4FD39A;--oc-dot-later:#8E95A3;--oc-scrim:rgba(0,0,0,.72);--oc-shade:rgba(0,0,0,.24);--oc-selection:#6B4A1E;--oc-shadow-1:0 1px 2px rgba(0,0,0,.4);--oc-shadow-2:0 2px 4px rgba(0,0,0,.3),0 8px 24px -8px rgba(0,0,0,.6);--oc-shadow-3:0 4px 8px rgba(0,0,0,.35),0 24px 56px -16px rgba(0,0,0,.75);--hub-crate-skywave:#FF7A45;--hub-crate-patch:#6FD3E8;--hub-crate-layerup:#B9A1EC}}:root:where([data-theme=dark]){color-scheme:dark;--oc-bg:#14161D;--oc-surface:#1C1F29;--oc-sunken:#262A36;--oc-line:#333846;--oc-ink:#ECE8DF;--oc-ink-muted:#AEB4C2;--oc-accent:#E3A15C;--oc-accent-ink:#E3A15C;--oc-on-accent:#14161D;--oc-accent-deep:#7A4A1E;--oc-on-accent-ink:#14161D;--oc-action:#ECE8DF;--oc-on-action:#14161D;--oc-focus:#E3A15C;--oc-link:#E3A15C;--oc-ok:#4FD39A;--oc-warn:#F2B84B;--oc-danger:#FF8A8A;--oc-note-bg:#2A230F;--oc-note-line:#8A6A1A;--oc-note-ink:#F2C14E;--oc-night:#0E1016;--oc-night-raised:#1C1F29;--oc-night-line:#333846;--oc-night-alt:#18272A;--oc-night-alt-line:#2D4A48;--oc-on-night:#FFFFFF;--oc-on-night-muted:#D5DAE5;--oc-glow:#FFD08A;--oc-on-glow:#14161D;--oc-bar:#D2883F;--oc-bar-deep:#8A4A12;--oc-bar-edge:#F0B27A;--oc-bar-hot:#FFC23C;--oc-bar-hot-deep:#C98B00;--oc-bar-hot-edge:#FFE0A0;--oc-dot-ready:#4FD39A;--oc-dot-later:#8E95A3;--oc-scrim:rgba(0,0,0,.72);--oc-shade:rgba(0,0,0,.24);--oc-selection:#6B4A1E;--oc-shadow-1:0 1px 2px rgba(0,0,0,.4);--oc-shadow-2:0 2px 4px rgba(0,0,0,.3),0 8px 24px -8px rgba(0,0,0,.6);--oc-shadow-3:0 4px 8px rgba(0,0,0,.35),0 24px 56px -16px rgba(0,0,0,.75);--hub-crate-skywave:#FF7A45;--hub-crate-patch:#6FD3E8;--hub-crate-layerup:#B9A1EC}@media (prefers-reduced-motion:reduce){:root{--oc-duration-instant:0ms;--oc-duration-fast:0ms;--oc-duration-base:0ms;--oc-duration-slow:0ms;--oc-duration-gentle:0ms}} *,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;background:var(--oc-bg);color:var(--oc-ink);font-family:var(--oc-font-body);font-size:var(--oc-text-base);line-height:var(--oc-leading-body)}h1,h2,h3,h4{font-family:var(--oc-font-display);line-height:var(--oc-leading-tight);margin:0;text-wrap:balance}h1{font-size:var(--oc-text-h1);letter-spacing:var(--oc-tracking-display)}h2{font-size:var(--oc-text-h2);letter-spacing:var(--oc-tracking-display)}h3{font-size:var(--oc-text-h3)}p{margin:0}a{color:var(--oc-link);text-underline-offset:.15em}code,kbd,samp{font-family:var(--oc-font-mono);font-size:.9em}img{max-width:100%;height:auto}button{font:inherit}::selection{background:var(--oc-selection);color:var(--oc-ink)}:focus-visible{outline:var(--oc-focus-width) solid var(--oc-focus);outline-offset:var(--oc-focus-offset)}.oc-skip{position:absolute;left:-999px;top:var(--oc-space-3);z-index:var(--oc-z-toast)}.oc-skip:focus{left:var(--oc-space-3);background:var(--oc-surface);color:var(--oc-ink);padding:var(--oc-space-2) var(--oc-space-3);border-radius:var(--oc-radius-sm);box-shadow:var(--oc-shadow-2)}.oc-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}@media print{body{background:var(--oc-white);color:var(--oc-black)}a{color:inherit}}  .oc-wrap{max-width:var(--oc-layout-wrap);margin:0 auto;padding-inline:var(--oc-layout-gutter)}.oc-wrap--wide{max-width:var(--oc-layout-wrap-wide)}.oc-band{padding-block:var(--oc-layout-band)}.oc-band--alt{background:var(--oc-surface);border-block:var(--oc-border-hair) solid var(--oc-line)}.oc-band--night,.oc-night{background:var(--oc-night);color:var(--oc-on-night)}.oc-band--accent{background:var(--oc-accent-ink);color:var(--oc-bg);text-align:center}.oc-band--accent h2{color:var(--oc-bg)}.oc-band--accent a:not(.oc-btn){color:inherit}.oc-night a:not(.oc-btn),.oc-band--night a:not(.oc-btn){color:var(--oc-glow)} .oc-night :focus-visible,.oc-band--night :focus-visible{outline-color:var(--oc-glow)}.oc-band--accent :focus-visible{outline-color:var(--oc-bg)}.oc-stack{display:grid;gap:var(--oc-space-3)}.oc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--oc-grid-min,280px)),1fr));gap:var(--oc-space-4)} .oc-eyebrow{font-family:var(--oc-font-mono);font-size:var(--oc-text-sm);font-weight:var(--oc-weight-bold);line-height:1.2;letter-spacing:var(--oc-tracking-wide);text-transform:uppercase;color:var(--oc-accent-ink);margin:0}.oc-night .oc-eyebrow,.oc-band--night .oc-eyebrow{color:var(--oc-glow)}.oc-lede{font-size:var(--oc-text-lg);color:var(--oc-ink-muted);max-width:var(--oc-layout-measure)}.oc-night .oc-lede,.oc-band--night .oc-lede{color:var(--oc-on-night-muted)}.oc-fine{font-size:var(--oc-text-md);color:var(--oc-ink-muted);max-width:var(--oc-layout-measure)}.oc-num{font-variant-numeric:tabular-nums;white-space:nowrap} .oc-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--oc-space-2);min-height:var(--oc-target-min);padding:var(--oc-space-2) var(--oc-space-5);border:var(--oc-border-thick) solid var(--oc-action);border-radius:var(--oc-radius-pill);background:var(--oc-action);color:var(--oc-on-action);font-family:var(--oc-font-body);font-size:var(--oc-text-base);font-weight:var(--oc-weight-heavy);line-height:1.2;text-decoration:none;text-align:center;cursor:pointer;transition:transform var(--oc-duration-fast) var(--oc-ease-out),box-shadow var(--oc-duration-fast) var(--oc-ease-out),filter var(--oc-duration-fast)}.oc-btn:hover{transform:translateY(-1px);box-shadow:var(--oc-shadow-2)}.oc-btn:active{transform:translateY(0);box-shadow:none}.oc-btn--secondary{background:transparent;color:var(--oc-ink);border-color:currentColor}.oc-btn--accent{background:var(--oc-accent);border-color:var(--oc-accent);color:var(--oc-on-accent);font-size:var(--oc-text-lg)}.oc-btn--cta{background:var(--oc-accent-ink);border-color:var(--oc-accent-ink);color:var(--oc-bg)}.oc-btn--glow{background:var(--oc-glow);border-color:var(--oc-glow);color:var(--oc-on-glow);font-size:var(--oc-text-lg)}.oc-btn--glow:hover{filter:brightness(1.08)}.oc-btn--on-night{background:transparent;border-color:var(--oc-on-night);color:var(--oc-on-night)}.oc-btn--paper{background:var(--oc-bg);border-color:var(--oc-bg);color:var(--oc-ink)}.oc-btn--toy{background:var(--oc-accent);border:0;color:var(--oc-on-accent);font-size:var(--oc-text-lg);font-weight:var(--oc-weight-black);padding:var(--oc-space-4) var(--oc-space-6);box-shadow:0 5px 0 var(--oc-accent-deep)}.oc-btn--toy:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--oc-accent-deep)}.oc-btn--toy:active{transform:translateY(4px);box-shadow:0 1px 0 var(--oc-accent-deep)}.oc-btn--toy.oc-btn--secondary{background:var(--oc-surface);color:var(--oc-ink);box-shadow:inset 0 0 0 var(--oc-border-thick) var(--oc-ink)}.oc-btn--toy.oc-btn--secondary:hover,.oc-btn--toy.oc-btn--secondary:active{box-shadow:inset 0 0 0 var(--oc-border-thick) var(--oc-ink)}.oc-btn--sm{padding:var(--oc-space-1) var(--oc-space-4);font-size:var(--oc-text-base-sm)} .oc-btn--sm.oc-btn--accent,.oc-btn--sm.oc-btn--toy{background:var(--oc-accent-ink);color:var(--oc-on-accent-ink)}.oc-btn:disabled,.oc-btn[aria-disabled=true]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none;filter:none} .oc-chip{display:inline-block;background:var(--oc-sunken);color:var(--oc-ink);border-radius:var(--oc-radius-pill);padding:2px var(--oc-space-3);font-size:var(--oc-text-sm);font-weight:var(--oc-weight-bold);line-height:1.5}.oc-tag{display:inline-block;font-size:var(--oc-text-xs);font-weight:var(--oc-weight-heavy);line-height:1.5;border-radius:var(--oc-radius-pill);padding:0 var(--oc-space-2);border:var(--oc-border-hair) solid currentColor;white-space:nowrap;color:var(--oc-ink-muted)}.oc-tag--warn{color:var(--oc-warn)}.oc-tag--ok{color:var(--oc-ok)}.oc-status{display:inline-flex;align-items:center;gap:var(--oc-space-2);font-weight:var(--oc-weight-bold)}.oc-dot{width:10px;height:10px;border-radius:50%;background:var(--oc-dot-ready);flex:none}.oc-dot--later{background:var(--oc-dot-later)}.oc-badge{width:48px;height:48px;border-radius:var(--oc-radius-md);display:grid;place-items:center;flex:none;background:var(--c,var(--oc-night));color:var(--oc-unit-text);font:var(--oc-weight-bold) 20px/1 var(--oc-font-display)}.oc-badge--sm{width:40px;height:40px;font-size:19px}  .oc-card{background:var(--oc-surface);border:var(--oc-border-hair) solid var(--oc-line);border-radius:var(--oc-radius-lg);padding:var(--oc-space-4) var(--oc-space-5);display:grid;gap:var(--oc-space-2);align-content:start}.oc-card--sunken{background:var(--oc-sunken);border-color:transparent}.oc-card--top{border-top:var(--oc-border-top) solid var(--c,var(--oc-accent))}.oc-band--alt .oc-card{background:var(--oc-bg)}.oc-note{background:var(--oc-sunken);border-radius:var(--oc-radius-md);padding:var(--oc-space-4) var(--oc-space-5);display:grid;gap:var(--oc-space-2)}.oc-note--warn{background:var(--oc-note-bg);border:var(--oc-border-thick) dashed var(--oc-note-line)}.oc-note--warn>:first-child{color:var(--oc-note-ink)}.oc-panel{background:var(--oc-night-raised);border:var(--oc-border-hair) solid var(--oc-night-line);border-radius:var(--oc-radius-md);padding:var(--oc-space-3) var(--oc-space-4);color:var(--oc-on-night-muted)}.oc-panel--rule{border-width:0 0 0 var(--oc-border-rule);border-color:var(--oc-glow);border-radius:var(--oc-radius-sm)}.oc-stat{background:var(--oc-sunken);border-radius:var(--oc-radius-md);padding:var(--oc-space-3) var(--oc-space-4);display:grid;gap:2px}.oc-stat b{font:var(--oc-weight-bold) var(--oc-text-stat)/1.1 var(--oc-font-display);font-variant-numeric:tabular-nums;white-space:nowrap}.oc-stat span{font-size:var(--oc-text-md);color:var(--oc-ink-muted)}.oc-night .oc-stat,.oc-band--night .oc-stat{background:var(--oc-night-raised);border:var(--oc-border-hair) solid var(--oc-night-line)}.oc-night .oc-stat b,.oc-band--night .oc-stat b{color:var(--oc-on-night)}.oc-night .oc-stat span,.oc-band--night .oc-stat span{color:var(--oc-on-night-muted)} .oc-more{border-top:var(--oc-border-hair) dashed var(--oc-line);padding-top:6px}.oc-more>* + *{margin-top:var(--oc-space-2)}.oc-more>summary{cursor:pointer;font-weight:var(--oc-weight-heavy);font-size:var(--oc-text-base-sm);color:var(--oc-accent-ink);min-height:var(--oc-target-min);display:flex;align-items:center;justify-content:space-between;gap:var(--oc-space-3);list-style:none}.oc-more>summary::-webkit-details-marker{display:none}.oc-more>summary::after{content:"+";font:var(--oc-weight-bold) 20px/1 var(--oc-font-mono)}.oc-more[open]>summary::after{content:"\2013"} .oc-table{width:100%;border-collapse:collapse;font-size:var(--oc-text-base-sm)}.oc-table th,.oc-table td{text-align:left;padding:9px var(--oc-space-3);border-top:var(--oc-border-hair) solid var(--oc-line);vertical-align:top}.oc-table thead th{border-top:0;font-weight:var(--oc-weight-heavy)}.oc-table .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.oc-scroll{overflow-x:auto} .oc-jump{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--oc-space-2);list-style:none;margin:0 0 var(--oc-space-2);padding:0}.oc-jump a{display:flex;gap:var(--oc-space-2);align-items:center;height:100%;min-height:var(--oc-target-min);padding:var(--oc-space-2) 10px;border:var(--oc-border-hair) solid var(--oc-line);border-left:5px solid var(--c,var(--oc-accent));border-radius:10px;background:var(--oc-bg);color:var(--oc-ink);text-decoration:none;font-weight:var(--oc-weight-bold);font-size:var(--oc-text-md);line-height:1.2}.oc-jump a:hover{border-color:var(--oc-accent);border-left-color:var(--c,var(--oc-accent))}.oc-jump b{font:var(--oc-weight-bold) var(--oc-text-sm) var(--oc-font-mono);color:var(--oc-ink-muted)}@media (max-width:860px){.oc-jump{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:460px){.oc-jump{grid-template-columns:repeat(2,minmax(0,1fr))}} .oc-icon{width:var(--oc-icon-lg);height:var(--oc-icon-lg);flex:none;display:inline-block;vertical-align:middle}.oc-icon--sm{width:var(--oc-icon-sm);height:var(--oc-icon-sm)}.oc-icon--md{width:var(--oc-icon-md);height:var(--oc-icon-md)}.oc-icon--xl{width:var(--oc-icon-xl);height:var(--oc-icon-xl)} .oc-footer{padding:28px 0 48px;color:var(--oc-ink-muted);font-size:var(--oc-text-md);border-top:var(--oc-border-hair) solid var(--oc-line)}.oc-footer p + p{margin-top:var(--oc-space-2)}@media print{.oc-btn,.oc-band--accent{display:none!important}}.oc-theme{display:inline-flex;gap:2px;padding:2px;border:1px solid rgba(128,128,128,.5);border-radius:999px;vertical-align:middle;flex:none}.oc-theme button{appearance:none;background:none;border:0;margin:0;padding:0;font:inherit;color:inherit;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:999px;opacity:.7}.oc-theme button:hover{opacity:1}.oc-theme button[aria-pressed=true]{opacity:1;box-shadow:inset 0 0 0 2px currentColor}.oc-theme button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.oc-theme svg{width:18px;height:18px;display:block}@media print{.oc-theme{display:none!important}}</style><script>(function(){var k="oc-theme",r=document.documentElement;function set(v){if(v==="light"||v==="dark")r.setAttribute("data-theme",v);else r.removeAttribute("data-theme")}function sync(){var p=r.getAttribute("data-theme");[].forEach.call(document.querySelectorAll(".oc-theme button"),function(b){var on=b.value===p;b.setAttribute("aria-pressed",on?"true":"false");b.title=on?b.getAttribute("aria-label")+" is on. Click again to follow your device.":b.getAttribute("aria-label")})}try{set(localStorage.getItem(k))}catch(e){}document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".oc-theme button");if(!b)return;var v=b.value===r.getAttribute("data-theme")?null:b.value;set(v);try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}sync()});addEventListener("storage",function(ev){if(ev.key===k){set(ev.newValue);sync()}});if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",sync);else sync()})()</script><!-- design:end -->
 <style>
-:root {
-  --bg: #F4F1EA; --surface: #FFFFFF; --ink: #1B2233; --muted: #525C70; --line: #DDD6C8; --soft: #ECE6DA;
-  --wood: #B5651D; --wood-ink: #8A4A12;          /* crate brown; the darker one passes 4.5:1 for small text */
-  --skywave: #B83E0C; --patch: #1F6F8B; --layerup: #6B4FA0;
-  --display: "Chakra Petch", "Arial Narrow", system-ui, sans-serif;
-  --body: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
-  --btn-ink: #1B2233; --btn-text: #fff; --panel: #1B2233;
-  color-scheme: light;
-}
-/* dark follows the device until the reader picks one with the toggle (the same script and toggle as each crate's tools/theme.py) */
-@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { color-scheme: dark; --bg: #14161D; --surface: #1C1F29; --ink: #ECE8DF; --muted: #AEB4C2; --line: #333846; --soft: #262A36; --wood-ink: #E3A15C; --skywave: #FF7A45; --patch: #6FD3E8; --layerup: #B9A1EC; --btn-ink: #ECE8DF; --btn-text: #14161D; --panel: #0E1016; } }
-:root[data-theme=dark] { color-scheme: dark; --bg: #14161D; --surface: #1C1F29; --ink: #ECE8DF; --muted: #AEB4C2; --line: #333846; --soft: #262A36; --wood-ink: #E3A15C; --skywave: #FF7A45; --patch: #6FD3E8; --layerup: #B9A1EC; --btn-ink: #ECE8DF; --btn-text: #14161D; --panel: #0E1016; }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 var(--body); }
-a { color: var(--wood-ink); }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-.skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; background: var(--surface); color: var(--ink); padding: 8px 12px; z-index: 2; }
-header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; flex-wrap: wrap; }
-.mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 700 24px/1 var(--display); letter-spacing: .01em; }
+/* The hub: the Open Crates design system (tools/build_design.py writes it in above) plus this page's own pieces.
+   Tokens only: no raw colors or sizes here. The hero art is an illustration and keeps its own colors. */
+header.top { display: flex; align-items: center; justify-content: space-between; gap: var(--oc-space-4); padding: 18px 0; flex-wrap: wrap; }
+.mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--oc-ink); font: var(--oc-weight-bold) var(--oc-text-2xl)/1 var(--oc-font-display); letter-spacing: .01em; }
 .mark svg { width: 34px; height: 34px; }
 header.top nav { margin-left: auto; }
 nav ul { display: flex; gap: 6px 20px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
-nav a { color: var(--ink); text-decoration: none; font-weight: 700; } nav a:hover { color: var(--wood-ink); text-decoration: underline; }
-.eyebrow { font: 700 13px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--wood-ink); margin: 0 0 12px; }
-h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; }
-.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding: 40px 0 56px; }
-.hero h1 { font-size: clamp(40px, 6vw, 64px); }
-.lede { font-size: 20px; color: var(--muted); margin: 18px 0 26px; max-width: 34em; }
-.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
-.btn { display: inline-block; padding: 12px 20px; border-radius: 999px; font-weight: 800; text-decoration: none; border: 2px solid var(--btn-ink); }
-.btn.primary { background: var(--btn-ink); color: var(--btn-text); } .btn.ghost { color: var(--ink); }
-.btn:hover { transform: translateY(-1px); }
+nav a { color: var(--oc-ink); text-decoration: none; font-weight: var(--oc-weight-bold); display: inline-block; padding-block: 6px; }
+nav a:hover { color: var(--oc-accent-ink); text-decoration: underline; }
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--oc-space-8); align-items: center; padding: var(--oc-space-8) 0 var(--oc-space-9); }
+.hero h1 { font-size: clamp(40px, 6vw, 64px); margin-top: var(--oc-space-3); }
+.hero .oc-lede { margin: 18px 0 26px; max-width: 34em; }
+.ctas { display: flex; gap: var(--oc-space-3); flex-wrap: wrap; }
 .hero-art { width: 100%; max-width: 380px; justify-self: center; }
-section { padding: 56px 0; } section.alt { background: var(--surface); border-block: 1px solid var(--line); }
-section h2 { font-size: clamp(30px, 4vw, 40px); margin-bottom: 10px; }
-.fine { color: var(--muted); font-size: .875rem; max-width: 40em; margin: 20px 0 0; }
-.sub { color: var(--muted); margin: 0 0 28px; max-width: 40em; }
+.oc-band h2 { margin-bottom: 10px; }
+.sub { color: var(--oc-ink-muted); margin: 0 0 28px; max-width: 40em; }
+.oc-fine { margin-top: var(--oc-space-5); }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; list-style: none; padding: 0; margin: 0; counter-reset: s; }
-.steps li { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 22px; counter-increment: s; }
-.steps li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #8A4A12; color: #fff; font: 700 18px/1 var(--display); margin-bottom: 12px; }
-.steps h3 { font-size: 22px; margin-bottom: 6px; } .steps p { margin: 0; color: var(--muted); }
+.steps li { background: var(--oc-bg); border: var(--oc-border-hair) solid var(--oc-line); border-radius: var(--oc-radius-lg); padding: 22px; counter-increment: s; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--oc-accent-ink);
+  color: var(--oc-on-accent-ink); font: var(--oc-weight-bold) 18px/1 var(--oc-font-display); margin-bottom: var(--oc-space-3); }
+.steps h3 { font-size: 22px; margin-bottom: 6px; }
+.steps p { color: var(--oc-ink-muted); }
 .crates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.crate { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 20px; border-top: 8px solid var(--c); display: flex; flex-direction: column; }
-.crate .kind { font: 700 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
-.crate h3 { font-size: 28px; margin: 8px 0 8px; } .crate p { margin: 0 0 14px; color: var(--muted); }
-.crate .status { margin-top: auto; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-.dot { width: 10px; height: 10px; border-radius: 50%; background: #2E8B57; flex: none; } .dot.later { background: #A39A88; }
-.crate a.go { font-weight: 800; color: var(--c); margin-top: 12px; display: inline-block; }
-.crate a.go::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
-.crate a.go:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; }
-.crate .facts { font-size: 15px; color: var(--ink); margin: 0 0 10px; }
+.crate { position: relative; background: var(--oc-surface); border: var(--oc-border-hair) solid var(--oc-line); border-radius: var(--oc-radius-lg);
+  padding: 22px 22px 20px; border-top: 8px solid var(--c); display: flex; flex-direction: column; }
+.crate .kind { font: var(--oc-weight-bold) var(--oc-text-xs)/1 var(--oc-font-mono); letter-spacing: var(--oc-tracking-label); text-transform: uppercase; color: var(--c); }
+.crate h3 { font-size: var(--oc-text-3xl); margin: var(--oc-space-2) 0; }
+.crate p { margin: 0 0 14px; color: var(--oc-ink-muted); }
+.crate .facts { font-size: var(--oc-text-base-sm); color: var(--oc-ink); margin: 0 0 10px; }
+.crate .status { margin-top: auto; font-size: var(--oc-text-base-sm); font-weight: var(--oc-weight-bold); display: flex; align-items: center; gap: var(--oc-space-2); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--oc-dot-ready); flex: none; }
+.dot.later { background: var(--oc-dot-later); }
+.crate a.go { font-weight: var(--oc-weight-heavy); color: var(--c); margin-top: var(--oc-space-3); display: inline-block; }
+.crate a.go::after { content: ""; position: absolute; inset: 0; border-radius: var(--oc-radius-lg); }
+.crate a.go:focus-visible { outline: var(--oc-focus-width) solid var(--c); outline-offset: 3px; }
 .open { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 28px; }
-.open div { border-left: 4px solid var(--wood); padding: 2px 0 2px 16px; }
-.open h3 { font-size: 21px; margin-bottom: 4px; } .open p { margin: 0; color: var(--muted); }
-.design { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background: var(--panel); border: 1px solid var(--line); color: #fff; border-radius: 20px; padding: 32px; }
-.design h2 { color: #fff; } .design p { color: #D5DAE5; margin: 8px 0 0; max-width: 40em; } .design a { color: #FFD08A; }
-.design .btn { border-color: #fff; color: #fff; }
-.btn.cta { background: var(--wood-ink); border-color: var(--wood-ink); color: var(--bg); }
-.cta-band { background: var(--wood-ink); color: var(--bg); padding: 48px 0; text-align: center; }
-.cta-band h2 { color: var(--bg); font-size: clamp(28px, 4vw, 38px); }
-.cta-band p { margin: 10px auto 22px; max-width: 34em; }
-.cta-band .btn { background: var(--bg); border-color: var(--bg); color: var(--ink); }
-footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
+.open div { border-left: var(--oc-border-rule) solid var(--oc-accent); padding: 2px 0 2px var(--oc-space-4); }
+.open h3 { margin-bottom: var(--oc-space-1); }
+.open p { color: var(--oc-ink-muted); }
+.design { display: grid; grid-template-columns: 1fr auto; gap: var(--oc-space-6); align-items: center; border: var(--oc-border-hair) solid var(--oc-line);
+  border-radius: 20px; padding: var(--oc-space-7); }
+.design p { color: var(--oc-on-night-muted); margin: var(--oc-space-2) 0 0; max-width: 40em; }
+.oc-band--accent h2 { font-size: clamp(28px, 4vw, 38px); }
+.oc-band--accent p { margin: 10px auto 22px; max-width: 34em; }
 @media (max-width: 820px) {
-  .hero { grid-template-columns: 1fr; padding-top: 16px; } .hero-art { max-width: 260px; order: -1; }
+  .hero { grid-template-columns: 1fr; padding-top: var(--oc-space-4); } .hero-art { max-width: 260px; order: -1; }
   .steps, .crates, .open { grid-template-columns: 1fr; } .design { grid-template-columns: 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the page</a>
-<div class="wrap">
+<a class="oc-skip" href="#main">Skip to the page</a>
+<div class="oc-wrap">
   <header class="top">
     <a class="mark" href="/" aria-label="Open Crates home">
       <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26h48v30H8z" fill="#B5651D"/><path d="M8 26h48v6H8zM8 42h48v4H8z" fill="#8A4A12"/><path d="M8 26 2 12l26-4 4 18z" fill="#D2883F"/><path d="M56 26l6-14-26-4-4 18z" fill="#C67730"/><circle cx="32" cy="14" r="5" fill="#FFC23C"/></svg>
@@ -103,21 +80,21 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
 </div>
 
 <main id="main">
-<div class="wrap">
+<div class="oc-wrap">
   <div class="hero">
     <div>
-      <p class="eyebrow">Open-source build crates for kids</p>
+      <p class="oc-eyebrow">Open-source build crates for kids</p>
       <h1>One build that grows every month.</h1>
-      <p class="lede">An Open Crate is a year of monthly boxes that add up to one real thing your kid keeps using. You pack each box from a free shopping list. Your kid opens it and builds what's inside. The first one, Skywave, builds a home radio station.</p>
-      <div class="ctas"><a class="btn primary" href="/skywave/">See Skywave, the first crate</a><a class="btn cta" href="/updates/">Tell us what you'd build</a><a class="btn ghost" href="#how">How it works</a></div>
+      <p class="oc-lede">An Open Crate is a year of monthly boxes that add up to one real thing your kid keeps using. You pack each box from a free shopping list. Your kid opens it and builds what's inside. The first one, Skywave, builds a home radio station.</p>
+      <div class="ctas"><a class="oc-btn" href="/skywave/">See Skywave, the first crate</a><a class="oc-btn oc-btn--cta" href="/updates/">Tell us what you'd build</a><a class="oc-btn oc-btn--secondary" href="#how">How it works</a></div>
     </div>
     <svg class="hero-art" viewBox="0 0 320 260" role="img" aria-label="An open wooden crate with a radio antenna, a robot arm and a printed cube rising out of it">
-      <ellipse cx="160" cy="238" rx="130" ry="14" style="fill:var(--soft)"/>
+      <ellipse cx="160" cy="238" rx="130" ry="14" style="fill:var(--oc-sunken)"/>
       <path d="M40 120h240v110H40z" fill="#B5651D"/>
       <path d="M40 120h240v14H40zM40 172h240v10H40zM40 216h240v14H40z" fill="#8A4A12"/>
       <path d="M58 134v82M262 134v82" stroke="#8A4A12" stroke-width="8"/>
       <path d="M40 120 18 66l120-14 8 68z" fill="#D2883F"/><path d="M280 120l22-54-120-14-8 68z" fill="#C67730"/>
-      <path d="M96 120V40" style="stroke:var(--ink)" stroke-width="6" stroke-linecap="round"/><circle cx="96" cy="34" r="9" fill="#B83E0C"/>
+      <path d="M96 120V40" style="stroke:var(--oc-ink)" stroke-width="6" stroke-linecap="round"/><circle cx="96" cy="34" r="9" fill="#B83E0C"/>
       <path d="M84 22a17 17 0 0 1 24 0M76 13a28 28 0 0 1 40 0" fill="none" stroke="#B83E0C" stroke-width="4" stroke-linecap="round"/>
       <rect x="140" y="70" width="44" height="50" rx="8" fill="#1F6F8B"/><circle cx="153" cy="90" r="5" fill="#fff"/><circle cx="171" cy="90" r="5" fill="#fff"/><path d="M162 70V56" stroke="#1F6F8B" stroke-width="5"/><circle cx="162" cy="52" r="5" fill="#FFC23C"/>
       <path d="M212 120l12-36h36l12 36z" fill="#6B4FA0"/><path d="M220 96h44M216 108h52" stroke="#4E3880" stroke-width="3"/>
@@ -125,8 +102,8 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
   </div>
 </div>
 
-<section class="alt" id="how">
-  <div class="wrap">
+<section class="oc-band oc-band--alt" id="how">
+  <div class="oc-wrap">
     <h2>How an Open Crate works</h2>
     <p class="sub">Like a subscription box, except nobody sells it. A grown-up runs the crate, about an hour a month; the kid does the building.</p>
     <ol class="steps">
@@ -137,13 +114,13 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
   </div>
 </section>
 
-<section id="crates">
-  <div class="wrap">
+<section class="oc-band" id="crates">
+  <div class="oc-wrap">
     <h2>The crates</h2>
     <p class="sub">Each crate is its own project with its own name. Start with the one your kid can't stop asking about.</p>
     <div class="crates">
     <!-- crates:start -->
-      <article class="crate" data-crate="skywave" style="--c: var(--skywave)">
+      <article class="crate" data-crate="skywave" style="--c: var(--hub-crate-skywave)">
         <span class="kind">Radio</span>
         <h3>Skywave</h3>
         <p>A home radio station built one mission at a time: track planes overhead, text your family over a Meshtastic mesh with no cell service, keep talking when the power goes out, and work toward a real ham radio license.</p>
@@ -151,7 +128,7 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
         <span class="status"><span class="dot"></span>Mission 1 ready to try; missions 2–12 under development</span>
         <a class="go" href="/skywave/">Open Skywave</a>
       </article>
-      <article class="crate" data-crate="patch" style="--c: var(--patch)">
+      <article class="crate" data-crate="patch" style="--c: var(--hub-crate-patch)">
         <span class="kind">Robots</span>
         <h3>Patch</h3>
         <p>One robot that gets a new part and a new skill every month: a claw, a voice, a camera, a laser scanner, and a way home.</p>
@@ -159,7 +136,7 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
         <span class="status"><span class="dot later"></span>Early idea: parts researched, not built yet</span>
         <a class="go" href="/patch/">Open Patch</a>
       </article>
-      <article class="crate" data-crate="layerup" style="--c: var(--layerup)">
+      <article class="crate" data-crate="layerup" style="--c: var(--hub-crate-layerup)">
         <span class="kind">3D printing</span>
         <h3>LayerUp</h3>
         <p>Build a real 3D printer, then upgrade it every month, all the way to printing in five colors.</p>
@@ -169,20 +146,20 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
       </article>
     <!-- crates:end -->
     </div>
-    <p class="fine">Fine print: the parts and steps here are recommendations only and may contain mistakes. You choose what to buy and you supervise the build. Suggested ages are listed above, with a grown-up supervising. Provided as is, with no warranty. Nothing is sold here.</p>
+    <p class="oc-fine">Fine print: the parts and steps here are recommendations only and may contain mistakes. You choose what to buy and you supervise the build. Suggested ages are listed above, with a grown-up supervising. Provided as is, with no warranty. Nothing is sold here.</p>
   </div>
 </section>
 
-<section class="cta-band" aria-labelledby="cta1">
-  <div class="wrap">
+<section class="oc-band oc-band--accent" aria-labelledby="cta1">
+  <div class="oc-wrap">
     <h2 id="cta1">Which crate should we finish first?</h2>
     <p>Tell us which ones you'd build. It takes a minute, and you don't need an account.</p>
-    <a class="btn" href="/updates/">Tell us what you'd build</a>
+    <a class="oc-btn oc-btn--paper" href="/updates/">Tell us what you'd build</a>
   </div>
 </section>
 
-<section class="alt" id="open">
-  <div class="wrap">
+<section class="oc-band oc-band--alt" id="open">
+  <div class="oc-wrap">
     <h2>What open means here</h2>
     <p class="sub">You can see, change and share every part of it.</p>
     <div class="open">
@@ -194,28 +171,28 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="design">
+<section class="oc-band">
+  <div class="oc-wrap">
+    <div class="design oc-night">
       <div>
         <h2>Design your own crate</h2>
         <p>Open Crates is a home for any open build crate, designed by anyone. A crate design is one GitHub project holding its parts lists, guides and books in a shared format; <a href="https://github.com/opencrates/skywave">Skywave's</a> is the first. Start from the <a href="https://github.com/opencrates/format">Open Crate format</a>: <code>opencrate new</code> makes a starter crate that already passes its checks. Designing one already? Say hello on GitHub.</p>
       </div>
-      <a class="btn" href="https://github.com/opencrates">Open Crates on GitHub</a>
+      <a class="oc-btn oc-btn--on-night" href="https://github.com/opencrates">Open Crates on GitHub</a>
     </div>
   </div>
 </section>
-<section class="cta-band" aria-labelledby="cta2">
-  <div class="wrap">
+<section class="oc-band oc-band--accent" aria-labelledby="cta2">
+  <div class="oc-wrap">
     <h2 id="cta2">Get updates when a crate opens</h2>
     <p>Leave an email if you like, and say what you'd build. Updates only, never shared.</p>
-    <a class="btn" href="/updates/">Get updates</a>
+    <a class="oc-btn oc-btn--paper" href="/updates/">Get updates</a>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap"><p>Open Crates is a family project, not a company. Site text CC BY-SA 4.0; each crate lists its own licenses. Built for any eager minds: kids, teens, and grown-ups who know how awesome building stuff can be.</p><p><a href="/updates/">Get updates, or tell us what you'd build</a></p></div>
+<footer class="oc-footer">
+  <div class="oc-wrap"><p>Open Crates is a family project, not a company. Site text CC BY-SA 4.0; each crate lists its own licenses. Built for any eager minds: kids, teens, and grown-ups who know how awesome building stuff can be.</p><p><a href="/updates/">Get updates, or tell us what you'd build</a></p></div>
 </footer>
 <!-- Review mode: does nothing unless this browser opened a page with ?edit (README "Review mode") -->
 <script>(function(){try{var q=new URLSearchParams(location.search),k="oc-review";if(q.has("edit")){if(/^(off|0|false|no)$/i.test(q.get("edit")))localStorage.removeItem(k);else localStorage.setItem(k,"1")}if(localStorage.getItem(k)!=="1")return;var s=document.createElement("script");s.src="/review.js";s.dataset.ocReview="";s.dataset.repo="opencrates/opencrates.github.io";s.dataset.kit="index.html";document.head.appendChild(s)}catch(e){}})()</script>

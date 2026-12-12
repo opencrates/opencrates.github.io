@@ -12,8 +12,8 @@ A card's fields: name, category, pitch, ages, year_cost, first_cost, facts, stat
 - Costs say "about": to the nearest dollar under $1,000, to the nearest $50 above. A live crate also shows what its
   first unit costs, in the crate's own word for it ("Mission 1 about $300"; "Box" if it names none).
 - Each fact follows the cost after " · ". A fact that starts with "mostly" qualifies the cost instead, after a comma.
-- The card's color is the hub's own `--<slug>` color (which has a dark-mode twin) when index.html defines one, else
-  the crate's `accent`.
+- The card's color is the hub's own `--hub-crate-<slug>` token (design/theme.json, with a dark-mode twin) when the
+  page defines one, else the crate's `accent`.
 """
 from __future__ import annotations
 
@@ -101,7 +101,7 @@ def link(c: dict) -> tuple[str, str]:
 
 
 def card_html(c: dict, slug: str, css: str) -> str:
-    color = f"var(--{slug})" if f"--{slug}:" in css else c["accent"]
+    color = f"var(--hub-crate-{slug})" if f"--hub-crate-{slug}:" in css else c["accent"]
     href, label = link(c)
     dot = "dot" if c.get("status") == "live" else "dot later"
     return f"""      <article class="crate" data-crate="{slug}" style="--c: {escape(color, quote=True)}">
@@ -119,7 +119,7 @@ def articles(block: str) -> dict[str, str]:
     """The existing cards in a crates block, by slug (read from each card's own `--c: var(--slug)` color)."""
     out = {}
     for m in re.finditer(r'      <article class="crate".*?</article>\n', block, flags=re.S):
-        s = re.search(r'data-crate="([a-z0-9-]+)"', m[0]) or re.search(r"--c: var\(--([a-z0-9-]+)\)", m[0])
+        s = re.search(r'data-crate="([a-z0-9-]+)"', m[0]) or re.search(r"--c: var\(--(?:hub-crate-)?([a-z0-9-]+)\)", m[0])
         if s:
             out[s[1]] = m[0]
     return out

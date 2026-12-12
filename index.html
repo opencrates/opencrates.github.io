@@ -60,6 +60,12 @@ nav a:hover { color: var(--oc-accent-ink); text-decoration: underline; }
 .design p { color: var(--oc-on-night-muted); margin: var(--oc-space-2) 0 0; max-width: 40em; }
 .oc-band--accent h2 { font-size: clamp(28px, 4vw, 38px); }
 .oc-band--accent p { margin: 10px auto 22px; max-width: 34em; }
+@media (max-width: 860px) {
+  header.top { row-gap: 4px; }
+  header.top nav { order: 3; flex-basis: 100%; margin-left: 0; }
+  header.top .oc-theme { margin-left: auto; }
+  nav ul { gap: 0 14px; font-size: var(--oc-text-base-sm); }
+}
 @media (max-width: 820px) {
   .hero { grid-template-columns: 1fr; padding-top: var(--oc-space-4); } .hero-art { max-width: 260px; order: -1; }
   .steps, .crates, .open { grid-template-columns: 1fr; } .design { grid-template-columns: 1fr; }

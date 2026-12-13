@@ -31,7 +31,7 @@ crate has its own at `<crate>/design/`.
 - The hub has no site builder, so `tools/build_design.py` writes the system into each page between the
   `<!-- design:start -->` and `<!-- design:end -->` markers (and the light/dark toggle), and writes `design/`. Run it
   after changing the theme or moving to a new format version:
-  `uv run --with pyyaml --with "opencrate @ git+https://github.com/opencrates/format@v1.2.0" python tools/build_design.py`.
+  `uv run --with pyyaml --with "opencrate @ git+https://github.com/opencrates/format@v1.3.0" python tools/build_design.py`.
 - A page's own `<style>` uses tokens only (`var(--oc-ink)`, `var(--oc-space-4)`); `tests/test_design.py` checks that,
   and that every page is up to date.
 

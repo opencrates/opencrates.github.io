@@ -1,6 +1,6 @@
 """Puts the Open Crates design system on the hub's pages, and writes its reference page.
 
-    uv run --with pyyaml --with "opencrate @ git+https://github.com/opencrates/format@v1.2.0" python tools/build_design.py
+    uv run --with pyyaml --with "opencrate @ git+https://github.com/opencrates/format@v1.3.0" python tools/build_design.py
 
 The system lives in the Open Crate format (`opencrate.design`, DESIGN.md there); the hub's theme is design/theme.json
 (the foundation as it is, plus each crate's card color). The hub has no site builder, so each page carries its copy
@@ -46,8 +46,11 @@ def rewrite(text: str, theme, toggle: bool) -> str:
 
 def outputs(theme) -> dict[str, str]:
     out = {rel: rewrite((ROOT / rel).read_text(), theme, toggle) for rel, toggle in PAGES.items()}
+    site = design.Site(name="Open Crates", url="https://opencrates.org/", bar=False, favicon="/favicon.svg",
+                       description="The Open Crates design system: color in light and dark, type, space, motion, components "
+                                   "and accessibility rules that every crate's pages share.")
     out["design/index.html"] = design.page(theme, home="/", repo="https://github.com/opencrates/format/blob/main/DESIGN.md",
-                                           title="Open Crates design system")
+                                           title="Open Crates design system", site=site)
     out["design/tokens.json"] = design.tokens_json(theme)
     return out
 

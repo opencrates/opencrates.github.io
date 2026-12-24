@@ -1,6 +1,6 @@
 """Puts the Open Crates design system on the hub's pages, and writes its reference page.
 
-    uv run --with pyyaml --with "opencrate @ git+https://github.com/opencrates/format@v1.3.0" python tools/build_design.py
+    uv run --with pyyaml --with "opencrate @ git+https://github.com/opencrates/format@v1.4.0" python tools/build_design.py
 
 The system lives in the Open Crate format (`opencrate.design`, DESIGN.md there); the hub's theme is design/theme.json
 (the foundation as it is, plus each crate's card color). The hub has no site builder, so each page carries its copy
